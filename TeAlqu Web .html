@@ -1,0 +1,1264 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeAlQu Web — 20 Tema Al-Qur'an</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --coklat-tua: #3B2314;
+      --coklat-sedang: #6F4E37;
+      --coklat-aksen: #A67B5B;
+      --coklat-muda: #E6CCB2;
+      --krem-hangat: #F8F1E7;
+      --emas-antik: #C59B27;
+      --putih-gading: #FFFDF9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--krem-hangat);
+      color: var(--coklat-tua);
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 25px 25px, rgba(166, 123, 91, 0.08) 2%, transparent 0%),
+        radial-gradient(circle at 75px 75px, rgba(59, 35, 20, 0.06) 2%, transparent 0%);
+      background-size: 100px 100px;
+      overflow-x: hidden;
+    }
+
+    .ornament-border {
+      height: 18px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        45deg,
+        var(--coklat-tua), var(--coklat-tua) 12px,
+        var(--emas-antik) 12px, var(--emas-antik) 16px,
+        var(--coklat-sedang) 16px, var(--coklat-sedang) 28px
+      );
+      box-shadow: 0 2px 8px rgba(59, 35, 20, 0.25);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--coklat-tua) 0%, #52321E 60%, var(--coklat-sedang) 100%);
+      color: var(--putih-gading);
+      text-align: center;
+      padding: 3.5rem 1.5rem 4.5rem;
+      border-bottom: 5px solid var(--emas-antik);
+      border-bottom-left-radius: 50% 35px;
+      border-bottom-right-radius: 50% 35px;
+      box-shadow: 0 10px 25px rgba(59, 35, 20, 0.25);
+    }
+
+    .header-ornament { width: 68px; height: 68px; margin: 0 auto 1rem; }
+
+    header h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      letter-spacing: 2px;
+      color: var(--coklat-muda);
+      text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.45);
+      margin-bottom: 0.6rem;
+    }
+
+    header p { max-width: 650px; margin: 0 auto; font-size: 1.05rem; color: #F3E5D8; line-height: 1.6; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+
+    .section-title { text-align: center; margin-bottom: 2.2rem; }
+    .section-title h2 { font-size: 1.65rem; color: var(--coklat-tua); display: inline-block; padding: 0 1.5rem; }
+    .section-title h2::before, .section-title h2::after { content: "❖"; color: var(--emas-antik); margin: 0 10px; font-size: 1.2rem; }
+
+    .themes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1.4rem; }
+
+    .theme-card {
+      background: linear-gradient(160deg, var(--putih-gading) 0%, var(--coklat-muda) 100%);
+      border: 2px solid var(--coklat-aksen);
+      border-radius: 18px 18px 8px 8px;
+      padding: 1.7rem 1.2rem;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 15px rgba(59, 35, 20, 0.1);
+      overflow: hidden;
+    }
+
+    .theme-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 90px; height: 12px;
+      background-color: var(--coklat-tua);
+      border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;
+    }
+
+    .theme-card::after { content: "❁"; position: absolute; bottom: 8px; right: 12px; font-size: 1.2rem; color: rgba(111, 78, 55, 0.35); }
+
+    .theme-card:hover {
+      transform: translateY(-6px);
+      background: linear-gradient(160deg, var(--coklat-tua) 0%, var(--coklat-sedang) 100%);
+      color: var(--putih-gading);
+      border-color: var(--emas-antik);
+      box-shadow: 0 12px 24px rgba(59, 35, 20, 0.25);
+    }
+
+    .theme-number {
+      display: inline-block; width: 38px; height: 38px; line-height: 34px;
+      border: 2px solid var(--emas-antik); border-radius: 50%;
+      font-weight: 700; font-size: 0.95rem; margin-bottom: 0.85rem;
+      background-color: var(--coklat-tua); color: var(--coklat-muda);
+    }
+
+    .theme-card:hover .theme-number { background-color: var(--emas-antik); color: var(--coklat-tua); }
+    .theme-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.45rem; }
+    .theme-card span { font-size: 0.85rem; opacity: 0.85; display: block; }
+
+    .verses-view { display: none; animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .top-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+      background-color: var(--coklat-tua); color: var(--putih-gading);
+      padding: 1.1rem 1.5rem; border-radius: 14px; border-left: 6px solid var(--emas-antik);
+      margin-bottom: 1.8rem; box-shadow: 0 6px 16px rgba(59, 35, 20, 0.2);
+    }
+
+    .btn-back {
+      background-color: var(--coklat-muda); color: var(--coklat-tua);
+      border: 2px solid var(--emas-antik); padding: 0.6rem 1.2rem;
+      border-radius: 10px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+
+    .btn-back:hover { background-color: var(--emas-antik); }
+    .verse-list { display: flex; flex-direction: column; gap: 1.4rem; }
+
+    .verse-card {
+      background-color: var(--putih-gading); border: 1.5px solid var(--coklat-muda);
+      border-right: 6px solid var(--coklat-sedang); border-radius: 14px;
+      padding: 1.6rem; box-shadow: 0 4px 12px rgba(59, 35, 20, 0.08);
+    }
+
+    .verse-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px dashed var(--coklat-aksen);
+    }
+
+    .verse-badge {
+      background-color: var(--coklat-muda); color: var(--coklat-tua);
+      font-weight: 700; font-size: 0.88rem; padding: 0.35rem 0.85rem;
+      border-radius: 20px; border: 1px solid var(--coklat-aksen);
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', serif; font-size: clamp(1.6rem, 3vw, 2.05rem);
+      line-height: 2.2; text-align: right; direction: rtl; color: var(--coklat-tua); margin-bottom: 1rem;
+    }
+
+    .translation-text {
+      font-size: 1rem; line-height: 1.7; color: #4A3222; background-color: #FAF4EC;
+      padding: 0.9rem 1.1rem; border-radius: 10px; border-left: 3px solid var(--emas-antik);
+    }
+
+    footer {
+      background-color: var(--coklat-tua); color: var(--coklat-muda);
+      text-align: center; padding: 1.5rem 1rem; font-size: 0.9rem; border-top: 4px solid var(--emas-antik);
+    }
+
+    .english-text{margin-top:.65rem;font-size:.96rem;line-height:1.7;color:#4A3222;background:#F5EEE5;padding:.9rem 1.1rem;border-radius:10px;border-left:3px solid var(--emas-antik)}
+    .source-note{margin-top:.45rem;color:#76583f;font-size:.78rem;line-height:1.5}
+    .feature-panel{background:var(--putih-gading);border:1.5px solid var(--coklat-muda);border-radius:14px;padding:1.2rem;margin:1.5rem 0;box-shadow:0 4px 12px rgba(59,35,20,.07)}
+    .feature-panel h3,.feature-panel h4{color:var(--coklat-tua);margin-bottom:.65rem}
+    .feature-panel button,.feature-panel input,.feature-panel select{font:inherit;padding:.65rem .8rem;border:1px solid var(--coklat-aksen);border-radius:8px;margin:.25rem 0;max-width:100%}
+    .feature-panel button{background:var(--coklat-tua);color:white;cursor:pointer}
+    .feature-panel button:disabled{opacity:.5;cursor:not-allowed}
+    .feature-panel .muted{color:#76583f;font-size:.85rem;line-height:1.5}
+    .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+    .juz-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:.5rem;margin-top:.8rem}
+    .juz-list button{padding:.7rem .3rem}
+    .quran-line{padding:1rem 0;border-bottom:1px dashed var(--coklat-muda)}
+    .feature-result{margin-top:.8rem;line-height:1.65}
+    @media(max-width:600px){.feature-panel{padding:1rem}.verse-card{padding:1.1rem}}
+
+
+    /* Kalender Hijriah/Masehi sederhana dan kartu ayat */
+    .calendar-wrap{background:linear-gradient(145deg,#fffdf9,#f0dfcc);border:1.5px solid var(--coklat-aksen);border-radius:16px;padding:1rem;box-shadow:0 5px 16px rgba(59,35,20,.08)}
+    .calendar-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+    .calendar-head button,.calendar-controls button,.style-picker button{font:inherit;border:1px solid var(--coklat-aksen);background:var(--coklat-tua);color:#fffdf9;border-radius:8px;padding:.55rem .8rem;cursor:pointer}
+    .calendar-title{font-weight:700;font-size:1.12rem;text-align:center;flex:1}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem}
+    .calendar-day-name,.calendar-day{padding:.65rem .15rem;text-align:center;border-radius:8px;font-size:.9rem}
+    .calendar-day-name{font-weight:700;color:var(--coklat-sedang)}
+    .calendar-day{background:#fffdf9;border:1px solid #e6ccb2;min-height:42px}
+    .calendar-day.today{background:var(--coklat-tua);color:#fffdf9;border:2px solid var(--emas-antik);font-weight:700}
+    .calendar-day.empty{background:transparent;border-color:transparent}
+    .calendar-controls{display:flex;justify-content:center;align-items:center;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+    .calendar-controls select{font:inherit;padding:.5rem;border:1px solid var(--coklat-aksen);border-radius:8px;background:#fffdf9;color:var(--coklat-tua)}
+    /* Pemilih ayat manual dan galeri desain kartu */
+    .verse-choice{display:grid;grid-template-columns:1.4fr .8fr auto;gap:.75rem;align-items:end;margin:1rem 0 1.2rem;padding:1rem;background:linear-gradient(135deg,#f8f1e7,#efe0cf);border:1px solid #d5b99c;border-radius:16px}
+    .verse-choice label{display:block;font-size:.82rem;font-weight:700;color:#65452f;margin-bottom:.35rem}
+    .verse-choice select,.verse-choice input{width:100%;min-height:44px;font:inherit;color:#3b2314;background:#fffdf9;border:1px solid #b99575;border-radius:10px;padding:.65rem .75rem}
+    .verse-choice button{min-height:44px;padding:.65rem 1rem;border:1px solid #3b2314;border-radius:10px;background:#3b2314;color:#fffdf9;font:inherit;font-weight:700;cursor:pointer}
+    .style-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem;margin:1rem 0}
+    .style-picker button{position:relative;min-height:78px;padding:.55rem .4rem;border:1px solid #d8c8b7;border-radius:10px;background:#fbf8f3;color:#594331;font:inherit;font-size:.75rem;font-weight:600;cursor:pointer;overflow:hidden;box-shadow:none;transition:border-color .18s,background .18s}
+    .style-picker button::before{content:"";display:block;height:29px;margin:0 auto .45rem;width:76%;border-radius:3px;border:1px solid #d8c8b7;background:#f4eee6}
+    .style-picker button:nth-child(2)::before{background:linear-gradient(90deg,#eee3d5 0 18%,#fbf8f3 18%)}
+    .style-picker button:nth-child(3)::before{background:linear-gradient(180deg,#e7d7c5 0 4px,#fbf8f3 4px)}
+    .style-picker button:nth-child(4)::before{background:#e8dfd3;border-color:#e8dfd3}
+    .style-picker button:nth-child(5)::before{background:linear-gradient(135deg,#fbf8f3 50%,#eee5da 50%)}
+    .style-picker button:nth-child(6)::before{background:repeating-linear-gradient(90deg,#f8f4ee 0 8px,#e9dfd3 8px 9px)}
+    .style-picker button:nth-child(7)::before{background:#514033;border-color:#514033}
+    .style-picker button:nth-child(8)::before{background:#e9dfd2;border-color:#e9dfd2}
+    .style-picker button:nth-child(9)::before{background:linear-gradient(180deg,#fbf8f3 0 70%,#d9c6b2 70%)}
+    .style-picker button:nth-child(10)::before{background:linear-gradient(135deg,#e4d1bb,#fbf8f3 70%)}
+    .style-picker button.active{outline:2px solid #80664f;outline-offset:1px;border-color:#80664f;background:#f1e9df;color:#3b2b20}
+    .daily-verse-card{--card-ink:#3b3027;--card-paper:#fbf8f3;position:relative;isolation:isolate;overflow:hidden;min-height:260px;margin-top:.8rem;padding:clamp(1.4rem,4vw,2.7rem);border:1px solid #ded3c7;border-radius:12px;color:var(--card-ink);background:var(--card-paper);box-shadow:0 8px 24px rgba(55,39,27,.07);transition:background .2s,border .2s}
+    .daily-verse-card::before,.daily-verse-card::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+    .daily-verse-card .card-kicker{text-align:center;color:#89745f;font-size:.68rem;letter-spacing:2.2px;margin-bottom:1.25rem;font-weight:700}
+    .daily-verse-card .verse-badge{display:block;width:max-content;max-width:100%;margin:0 auto 1.2rem;padding:.38rem .8rem;border-radius:4px;background:#f0e9e0;color:var(--card-ink);border:0;font-size:.78rem;text-align:center}
+    .daily-verse-card .arabic-text{font-size:clamp(1.85rem,4vw,2.55rem);line-height:2.05;text-align:center;color:var(--card-ink);margin:1.2rem auto 1.5rem;max-width:900px}
+    .daily-verse-card .translation-text,.daily-verse-card .english-text{margin-top:.7rem;padding:.9rem 1rem;border-radius:4px;color:var(--card-ink);background:rgba(239,232,222,.58);border-left:2px solid #b8a18a;line-height:1.85}
+    .daily-verse-card .english-text{font-style:normal;font-size:.92rem;color:#65594e}
+    .daily-verse-card .source-note{text-align:center;margin-top:1.15rem;color:#897765;font-size:.72rem;line-height:1.6}
+    /* Sepuluh variasi dibuat tenang: beda tata letak dan tone, bukan ornamen berlebihan */
+    .daily-verse-card.style-1{border:1px solid #d8c8b7;background:#fbf8f3;border-radius:4px}
+    .daily-verse-card.style-1::before{inset:12px;border:1px solid #e8ded2}
+    .daily-verse-card.style-2{border:0;border-radius:3px;background:repeating-linear-gradient(0deg,#f6f0e8 0,#f6f0e8 31px,#f1e9df 32px)}
+    .daily-verse-card.style-3{border:0;border-top:5px solid #80664f;border-bottom:1px solid #d9cbbb;border-radius:2px;background:#fffdfa}
+    .daily-verse-card.style-4{border:1px solid #e2d8cc;border-left:5px solid #8a7058;border-radius:3px;background:#faf7f2}
+    .daily-verse-card.style-5{border:1px solid #d9cbbb;border-radius:24px 4px 24px 4px;background:#f8f3ec}
+    .daily-verse-card.style-5 .arabic-text{padding:.7rem 0;border-top:1px solid #ded2c4;border-bottom:1px solid #ded2c4}
+    .daily-verse-card.style-6{border:1px solid #d9cbbb;border-radius:3px;background:linear-gradient(110deg,#eee5da 0 9px,#fbf8f3 9px)}
+    .daily-verse-card.style-7{--card-ink:#f4eee6;--card-paper:#514236;border:1px solid #76634f;border-radius:5px;background:#514236;box-shadow:none}
+    .daily-verse-card.style-7 .card-kicker,.daily-verse-card.style-7 .source-note,.daily-verse-card.style-7 .english-text{color:#d8cbbb}
+    .daily-verse-card.style-7 .verse-badge{background:#665443;color:#f4eee6}
+    .daily-verse-card.style-7 .translation-text,.daily-verse-card.style-7 .english-text{background:rgba(255,255,255,.06);border-left-color:#b8a18a;color:#f4eee6}
+    .daily-verse-card.style-8{border:0;border-radius:2px;background:#eee5da}
+    .daily-verse-card.style-8 .translation-text,.daily-verse-card.style-8 .english-text{background:rgba(255,253,249,.62)}
+    .daily-verse-card.style-9{border:1px solid #d8c8b7;border-radius:3px;background:linear-gradient(180deg,#fbf8f3 0 76%,#eee5da 76%)}
+    .daily-verse-card.style-10{border:1px solid #cdbba7;border-radius:3px;background:linear-gradient(135deg,#f3eadf,#fbf8f3 62%)}
+    .card-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+    .card-actions button{font:inherit;font-weight:700;padding:.7rem 1rem;border:1px solid #6f4e37;border-radius:10px;background:#3b2314;color:#fffdf9;cursor:pointer}
+    .card-actions button:disabled,.verse-choice button:disabled{opacity:.55;cursor:wait}
+    @media(max-width:620px){.verse-choice{grid-template-columns:1fr 1fr}.verse-choice .choice-submit{grid-column:1/-1}.style-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.style-picker button{min-height:70px}}
+
+
+    /* Galeri kartu: dekoratif-terukur, bernuansa editorial Islami */
+    .style-picker{grid-template-columns:repeat(5,minmax(0,1fr));gap:.75rem}
+    .style-picker button{min-height:100px;padding:.65rem .45rem .55rem;border-radius:13px;background:#f7f0e7;border:1px solid #d2bda7;color:#4a3020;font-size:.76rem;box-shadow:0 3px 9px rgba(59,35,20,.06)}
+    .style-picker button::before{height:43px;width:82%;margin-bottom:.55rem;border-radius:5px;border:1px solid #c8ad91;background:linear-gradient(135deg,#f9f2e8,#e8d6c2);box-shadow:inset 0 0 0 3px rgba(255,255,255,.48)}
+    .style-picker button:nth-child(1)::before{background:linear-gradient(90deg,#6b4932 0 5px,#f7eee2 5px 100%);border:1px solid #b99773}
+    .style-picker button:nth-child(2)::before{background:repeating-linear-gradient(45deg,#f6eee3 0 7px,#ddc7ad 7px 8px,#f6eee3 8px 15px)}
+    .style-picker button:nth-child(3)::before{background:radial-gradient(ellipse at 50% 0%,#a77b58 0 12%,transparent 13%),linear-gradient(#f4eadc,#ead8c3)}
+    .style-picker button:nth-child(4)::before{background:repeating-linear-gradient(0deg,#f2e8da 0 8px,#e5d4c0 8px 9px)}
+    .style-picker button:nth-child(5)::before{background:radial-gradient(circle at center,#c19a72 0 16%,#f6ecdf 17% 30%,#b48a64 31% 33%,#f6ecdf 34%)}
+    .style-picker button:nth-child(6)::before{background:linear-gradient(135deg,#b97856,#e9c9ad 48%,#f6eadd 49%)}
+    .style-picker button:nth-child(7)::before{background:linear-gradient(135deg,#30241d,#76583f);border-color:#92775d}
+    .style-picker button:nth-child(8)::before{background:linear-gradient(90deg,#7d7654 0 6px,#f2eadc 6px);border-color:#b6a989}
+    .style-picker button:nth-child(9)::before{background:linear-gradient(180deg,#e9d9c6 0 25%,#faf5ed 25% 75%,#e9d9c6 75%)}
+    .style-picker button:nth-child(10)::before{background:radial-gradient(circle at 50% 50%,#fffaf2 0 25%,#dfc9af 26% 28%,#f3e6d6 29%)}
+    .style-picker button.active{outline:2px solid #8b6344;outline-offset:2px;background:#ead9c5;border-color:#8b6344}
+    .daily-verse-card{min-height:340px;padding:clamp(1.7rem,4vw,3.2rem);border-radius:17px;box-shadow:0 14px 32px rgba(59,35,20,.12)}
+    .daily-verse-card .card-kicker{letter-spacing:2.8px;font-size:.7rem;font-weight:700;margin-bottom:1.1rem}
+    .daily-verse-card .verse-badge{padding:.48rem 1rem;border-radius:30px;border:1px solid rgba(128,96,67,.25);letter-spacing:.25px}
+    .daily-verse-card .arabic-text{margin:1.35rem auto 1.6rem;line-height:2.15}
+    .daily-verse-card .translation-text,.daily-verse-card .english-text{border-radius:9px;padding:1rem 1.15rem;border-left-width:3px}
+    .daily-verse-card .source-note{letter-spacing:.15px}
+    .daily-verse-card.style-1{background:#f8f0e5;border:1px solid #b99773;border-radius:18px;box-shadow:inset 0 0 0 7px #f8f0e5,inset 0 0 0 8px #d7b995,0 14px 30px rgba(59,35,20,.12)}
+    .daily-verse-card.style-1::before{inset:17px;border:1px solid rgba(143,101,65,.28);border-radius:11px;background:linear-gradient(90deg,transparent 49.7%,rgba(160,121,82,.06) 50%,transparent 50.3%)}
+    .daily-verse-card.style-1::after{width:76px;height:76px;right:24px;top:24px;border-top:2px solid #b99773;border-right:2px solid #b99773;transform:rotate(0deg);border-radius:0 12px 0 0}
+    .daily-verse-card.style-2{background-color:#f5ecdf;background-image:linear-gradient(45deg,rgba(142,103,69,.07) 25%,transparent 25%,transparent 75%,rgba(142,103,69,.07) 75%),linear-gradient(45deg,rgba(142,103,69,.07) 25%,transparent 25%,transparent 75%,rgba(142,103,69,.07) 75%);background-position:0 0,12px 12px;background-size:24px 24px;border:1px solid #c9ad8e;border-radius:12px}
+    .daily-verse-card.style-2::before{inset:13px;border:1px solid rgba(111,78,55,.35);border-radius:7px}
+    .daily-verse-card.style-3{background:#f7f0e6;border:1px solid #d5c1a8;border-radius:18px 18px 5px 5px}
+    .daily-verse-card.style-3::before{height:7px;left:0;right:0;top:0;background:linear-gradient(90deg,#6d4b34,#b58a62,#6d4b34)}
+    .daily-verse-card.style-3::after{width:100px;height:100px;right:-34px;bottom:-40px;border:1px solid rgba(115,132,91,.25);border-radius:50%;box-shadow:0 0 0 10px rgba(115,132,91,.06),0 0 0 20px rgba(115,132,91,.04)}
+    .daily-verse-card.style-4{background:linear-gradient(110deg,#eee0ce 0 13px,#fbf7f0 13px);border:1px solid #d8c4ad;border-radius:8px 18px 18px 8px}
+    .daily-verse-card.style-4::before{top:22px;bottom:22px;left:29px;width:1px;background:#c9ad8e;box-shadow:5px 0 0 rgba(201,173,142,.35)}
+    .daily-verse-card.style-5{background:#f5eadb;border:1px solid #b99570;border-radius:18px;box-shadow:inset 0 0 0 5px rgba(255,255,255,.38),0 12px 28px rgba(59,35,20,.1)}
+    .daily-verse-card.style-5::before{width:116px;height:116px;top:-58px;left:calc(50% - 58px);border:1px solid #b99570;border-radius:50%;box-shadow:0 0 0 7px rgba(185,149,112,.13),0 0 0 14px rgba(185,149,112,.08)}
+    .daily-verse-card.style-5 .arabic-text{padding:1rem .3rem;border-top:1px solid #d5bea2;border-bottom:1px solid #d5bea2}
+    .daily-verse-card.style-6{background:linear-gradient(135deg,#f1dfce 0%,#fbf4e9 52%,#e7c4a7 100%);border:1px solid #c18b68;border-radius:7px 20px 7px 20px}
+    .daily-verse-card.style-6::before{inset:12px;border:1px solid rgba(153,91,58,.3);border-radius:4px 14px 4px 14px}
+    .daily-verse-card.style-7{background:radial-gradient(ellipse at 50% 0%,#70543d,#30241d 72%);border:1px solid #9c7957;border-radius:16px;box-shadow:inset 0 0 0 6px rgba(220,190,151,.08),0 14px 30px rgba(30,20,14,.22)}
+    .daily-verse-card.style-7::before{inset:15px;border:1px solid rgba(218,190,151,.38);border-radius:9px}
+    .daily-verse-card.style-7 .card-kicker,.daily-verse-card.style-7 .source-note,.daily-verse-card.style-7 .english-text{color:#ddc9b1}
+    .daily-verse-card.style-7 .verse-badge{background:rgba(225,203,177,.13);border-color:rgba(225,203,177,.35);color:#f7ead8}
+    .daily-verse-card.style-7 .translation-text,.daily-verse-card.style-7 .english-text{background:rgba(255,255,255,.07);border-left-color:#c49b72;color:#f7ead8}
+    .daily-verse-card.style-8{background:linear-gradient(115deg,#e8e3d0 0 12px,#f7f3e9 12px 100%);border:1px solid #b5ad8b;border-radius:14px}
+    .daily-verse-card.style-8::before{width:5px;left:29px;top:25px;bottom:25px;background:#8b8966;border-radius:5px}
+    .daily-verse-card.style-8::after{width:90px;height:90px;right:24px;top:24px;border:1px solid rgba(139,137,102,.28);border-radius:50%;box-shadow:inset 0 0 0 8px rgba(139,137,102,.06)}
+    .daily-verse-card.style-9{background:#fbf6ed;border:1px solid #cbb397;border-radius:5px 18px 5px 18px}
+    .daily-verse-card.style-9::before{height:13px;left:0;right:0;top:0;background:repeating-linear-gradient(90deg,#8a6749 0 18px,#d8c0a4 18px 20px)}
+    .daily-verse-card.style-9::after{height:1px;left:28px;right:28px;bottom:20px;background:#d3bea5}
+    .daily-verse-card.style-10{background:radial-gradient(ellipse at 50% 40%,#fffaf1 0%,#f2e4d2 78%);border:1px solid #d2b99b;border-radius:24px 8px 24px 8px;box-shadow:0 12px 28px rgba(59,35,20,.1)}
+    .daily-verse-card.style-10::before{inset:10px;border:1px solid rgba(174,137,98,.4);border-radius:18px 5px 18px 5px}
+    @media(max-width:620px){.style-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-verse-card{min-height:300px;padding:1.6rem 1.25rem}.daily-verse-card.style-1::after,.daily-verse-card.style-8::after{opacity:.45}}
+
+  
+
+    /* Fitur Kisah 25 Nabi: dibuka melalui tombol, tidak memenuhi beranda */
+    .prophet-entry{margin:1.8rem 0 0;padding:1.35rem;background:linear-gradient(135deg,#fffdf9,#ead8c3);border:1.5px solid var(--coklat-aksen);border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;box-shadow:0 5px 16px rgba(59,35,20,.08)}
+    .juz-entry{margin-top:.9rem}\n    .card-view{display:none;animation:fadeIn .35s ease}
+    .prophet-entry h3{font-size:1.15rem;margin-bottom:.35rem;color:var(--coklat-tua)}
+    .prophet-entry p{font-size:.88rem;line-height:1.6;color:#76583f;max-width:650px}
+    .prophet-entry button,.prophet-back{font:inherit;font-weight:700;border:1px solid var(--emas-antik);border-radius:10px;padding:.7rem 1rem;background:var(--coklat-tua);color:#fffdf9;cursor:pointer}
+    .prophets-view{display:none;animation:fadeIn .35s ease}
+    .prophets-heading{background:var(--coklat-tua);color:#fffdf9;padding:1.2rem 1.4rem;border-radius:14px;border-left:6px solid var(--emas-antik);margin-bottom:1.2rem}
+    .prophets-heading p{color:var(--coklat-muda);font-size:.88rem;line-height:1.6;margin-top:.35rem}
+    .prophets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:.8rem}
+    .prophet-item{background:linear-gradient(145deg,#fffdf9,#efdfcd);border:1px solid #c8a889;border-radius:12px;padding:1rem;text-align:left;color:var(--coklat-tua);cursor:pointer;box-shadow:0 4px 10px rgba(59,35,20,.06);transition:transform .2s,box-shadow .2s}
+    .prophet-item:hover{transform:translateY(-3px);box-shadow:0 8px 16px rgba(59,35,20,.13);border-color:var(--emas-antik)}
+    .prophet-item strong{display:block;font-size:1rem;margin-bottom:.25rem}
+    .prophet-item span{font-size:.78rem;color:#76583f}
+    .prophet-story{display:none;background:var(--putih-gading);border:1.5px solid var(--coklat-muda);border-right:6px solid var(--coklat-sedang);border-radius:14px;padding:1.5rem;box-shadow:0 4px 12px rgba(59,35,20,.08)}
+    .prophet-story h3{font-size:1.45rem;margin:.8rem 0;color:var(--coklat-tua)}
+    .prophet-story p{font-size:.98rem;line-height:1.85;color:#4a3222}
+    .prophet-story .story-ref{margin-top:1rem;padding:.9rem 1rem;background:#faf4ec;border-left:3px solid var(--emas-antik);border-radius:8px;font-size:.88rem;line-height:1.7}
+    .prophet-story .story-note{margin-top:.7rem;color:#76583f;font-size:.8rem;line-height:1.6}
+    @media(max-width:600px){.prophet-entry{align-items:flex-start}.prophet-entry button{width:100%}.prophets-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.prophet-story{padding:1.1rem}}
+
+    @media print {
+      html, body { min-height: 0 !important; height: auto !important; background: #fff !important; }
+      body.printing-verse-card * { visibility: hidden !important; }
+      body.printing-verse-card #daily-verse-card,
+      body.printing-verse-card #daily-verse-card * { visibility: visible !important; }
+      body.printing-verse-card #daily-verse-card {
+        display: block !important; position: fixed !important; left: 0 !important; top: 0 !important;
+        width: 100% !important; max-width: 180mm !important; min-height: 0 !important;
+        margin: 0 auto !important; box-sizing: border-box !important;
+        overflow: visible !important; break-inside: avoid !important; page-break-inside: avoid !important;
+        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+      }
+      body.printing-verse-card #daily-verse-card::before,
+      body.printing-verse-card #daily-verse-card::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      @page { size: A4 portrait; margin: 15mm; }
+    }
+</style>
+</head>
+<body>
+
+  <div class="ornament-border"></div>
+
+  <header>
+    <div class="header-ornament">
+      <svg viewBox="0 0 100 100" width="68" height="68" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="22" y="22" width="56" height="56" stroke="#C59B27" stroke-width="3" fill="rgba(230,204,178,0.12)"/>
+        <rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)" stroke="#E6CCB2" stroke-width="3" fill="rgba(197,155,39,0.12)"/>
+        <circle cx="50" cy="50" r="14" stroke="#C59B27" stroke-width="2.5" fill="#3B2314"/>
+        <circle cx="50" cy="50" r="4" fill="#E6CCB2"/>
+      </svg>
+    </div>
+    <h1>TeAlQu Web</h1>
+    <p>Ensiklopedia Tematik Ayat-Ayat Suci Al-Qur'an — Menjelajahi Petunjuk Hidup Berdasarkan 20 Tema Pilihan</p>
+  </header>
+
+  <main class="container">
+    <section id="home-view">
+      <div class="section-title">
+        <h2>Pilih Tema Kajian Al-Qur'an</h2>
+      </div>
+      <div class="themes-grid">
+        <div class="theme-card" onclick="openTheme('tauhid')"><div class="theme-number">1</div><h3>Tauhid</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('kenabian')"><div class="theme-number">2</div><h3>Kenabian</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('manusia')"><div class="theme-number">3</div><h3>Manusia</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('sosial')"><div class="theme-number">4</div><h3>Sosial</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('ibadah')"><div class="theme-number">5</div><h3>Ibadah</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('akhlaq')"><div class="theme-number">6</div><h3>Akhlaq</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('hukum')"><div class="theme-number">7</div><h3>Hukum</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('muamalah')"><div class="theme-number">8</div><h3>Muamalah</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('sejarah')"><div class="theme-number">9</div><h3>Sejarah Umat</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('hariakhir')"><div class="theme-number">10</div><h3>Hari Akhir</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('pendidikan')"><div class="theme-number">11</div><h3>Pendidikan</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('ilmu')"><div class="theme-number">12</div><h3>Ilmu dan Pengetahuan</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('keluarga')"><div class="theme-number">13</div><h3>Keluarga</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('kesabaran')"><div class="theme-number">14</div><h3>Kesabaran</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('syukur')"><div class="theme-number">15</div><h3>Syukur</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('doa')"><div class="theme-number">16</div><h3>Doa</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('lingkungan')"><div class="theme-number">17</div><h3>Lingkungan</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('kepemimpinan')"><div class="theme-number">18</div><h3>Kepemimpinan</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('perdamaian')"><div class="theme-number">19</div><h3>Perdamaian</h3><span>7 Ayat Pilihan</span></div>
+        <div class="theme-card" onclick="openTheme('ketenangan')"><div class="theme-number">20</div><h3>Ketenangan Jiwa</h3><span>7 Ayat Pilihan</span></div>
+      </div>
+      <div class="prophet-entry">
+        <div><h3>Jejak Kisah 25 Nabi</h3><p>Baca perjalanan dakwah, ujian, peristiwa penting, ayat Al-Qur’an, dan hikmah dari setiap kisah. Seluruh kisah hanya tampil setelah menu dibuka.</p></div>
+        <button type="button" onclick="openProphets()">Jelajahi Kisah 25 Nabi →</button>
+      </div>
+      <div class="prophet-entry juz-entry">
+        <div><h3>Al-Qur’an 30 Juz</h3><p>Buka mushaf digital dan pilih juz yang ingin dibaca. Daftar 30 juz tidak ditampilkan di beranda.</p></div>
+        <button type="button" onclick="openJuzView()">Buka Al-Qur’an 30 Juz →</button>
+      </div>
+      <div class="prophet-entry juz-entry">
+        <div><h3>Kartu Ayat Al-Qur’an</h3><p>Buat kartu ayat sendiri dari seluruh surah Al-Qur’an, lalu pilih satu dari sepuluh desain bernuansa cokelat.</p></div>
+        <button type="button" onclick="openVerseCardView()">Buka Kartu Ayat →</button>
+      </div>
+    </section>
+
+    <section id="prophets-view" class="prophets-view">
+      <div class="prophets-heading">
+        <button type="button" class="prophet-back" onclick="showHome()">← Kembali ke Beranda</button>
+        <h2 style="margin-top:1rem">Kisah 25 Nabi</h2>
+        <p>Pilih nama nabi untuk membaca kisah yang lebih lengkap, ayat-ayat terkait, sumber tafsir, dan pelajaran yang dapat diambil.</p>
+      </div>
+      <div id="prophets-grid" class="prophets-grid"></div>
+      <article id="prophet-story" class="prophet-story" aria-live="polite"></article>
+    </section>
+
+    <section id="verses-view" class="verses-view">
+      <div class="top-bar">
+        <div>
+          <h2 id="selected-theme-title" style="font-size: 1.45rem;">Judul Tema</h2>
+          <p id="selected-theme-desc" style="font-size: 0.92rem; color: #E6CCB2; margin-top: 4px;">Deskripsi tema</p>
+          <p style="font-size: 0.78rem; color: #F3E5D8; margin-top: 7px;">Catatan: beberapa teks Arab dan terjemahan ditampilkan sebagai kutipan bagian ayat.</p>
+        </div>
+        <button class="btn-back" onclick="showHome()">← Kembali ke 20 Tema</button>
+      </div>
+      <div class="verse-list" id="verse-list"></div>
+      <audio id="ayah-audio-player" controls style="width:100%;margin-top:1rem"></audio>
+    </section>
+
+    <section class="feature-panel" id="quran-tools">
+      <h3>Fitur Pendukung</h3>
+      <div class="feature-grid">
+        <div>
+          <h4>Jadwal Salat dan Pengingat</h4>
+          <p class="muted">Jadwal salat bisa dimuat otomatis melalui lokasi perangkat atau dipilih secara manual berdasarkan nama kota. Notifikasi bekerja selama halaman tetap terbuka dan izin notifikasi diberikan.</p>
+          <button type="button" onclick="loadPrayerTimes()">Gunakan Lokasi Otomatis</button>
+          <div style="margin-top:.7rem">
+            <label for="manual-prayer-city"><strong>Atau pilih kota secara manual:</strong></label><br>
+            <input id="manual-prayer-city" type="text" value="Surabaya" placeholder="Contoh: Surabaya" autocomplete="address-level2">
+            <button type="button" onclick="loadPrayerTimesManual()">Tampilkan Jadwal Kota</button>
+          </div>
+          <div id="prayer-status" class="muted" aria-live="polite">Jadwal belum dimuat.</div>
+          <div id="prayer-times" class="feature-result"></div>
+        </div>
+              </div>
+    </section>
+<section class="feature-panel" id="calendar-panel">
+      <h3>Kalender</h3>
+      <p class="muted">Kalender mengikuti tanggal dan tahun pada perangkat. Gunakan tombol untuk berpindah bulan atau pilih bulan dan tahun.</p>
+      <div class="calendar-wrap">
+        <div class="calendar-head">
+          <button type="button" onclick="shiftCalendar(-1)" aria-label="Bulan sebelumnya">‹</button>
+          <div class="calendar-title" id="calendar-title">Memuat kalender...</div>
+          <button type="button" onclick="shiftCalendar(1)" aria-label="Bulan berikutnya">›</button>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+        <div class="calendar-controls">
+          <select id="calendar-month" aria-label="Pilih bulan" onchange="setCalendarFromControls()"></select>
+          <select id="calendar-year" aria-label="Pilih tahun" onchange="setCalendarFromControls()"></select>
+          <button type="button" onclick="goToToday()">Hari ini</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-panel card-view" id="verse-card-panel">
+      <button type="button" class="prophet-back" onclick="showHome()">← Kembali ke Beranda</button>
+      <h3 style="margin-top:1rem">Kartu Ayat Al-Qur'an</h3>
+      <p class="muted">Tentukan sendiri surah dan nomor ayat. Setelah ayat dimuat, pilih salah satu dari sepuluh desain kartu bernuansa cokelat.</p>
+      <div class="verse-choice">
+        <div><label for="verse-surah-select">Pilih surah</label><select id="verse-surah-select"><option value="">Memuat daftar surah...</option></select></div>
+        <div><label for="verse-number-input">Nomor ayat</label><input id="verse-number-input" type="number" min="1" value="1" inputmode="numeric" placeholder="Contoh: 1"></div>
+        <button class="choice-submit" type="button" id="load-selected-verse" onclick="loadSelectedVerse()">Tampilkan Ayat</button>
+      </div>
+      <h4 style="margin:.8rem 0 .45rem;color:#6f4e37">Pilih desain kartu</h4>
+      <div class="style-picker" id="card-style-picker" aria-label="Pilih desain kartu"></div>
+      <div class="daily-verse-card style-1" id="daily-verse-card">
+        <div class="card-kicker">KARTU AYAT AL-QUR’AN</div>
+        <p class="muted" style="text-align:center">Pilih surah dan nomor ayat, lalu tekan “Tampilkan Ayat”.</p>
+      </div>
+      <div class="card-actions">
+        <button type="button" onclick="printVerseCard()">Cetak / Simpan PDF</button>
+      </div>
+    </section>
+
+<section id="juz-view" class="prophets-view">
+      <div class="prophets-heading">
+        <button type="button" class="prophet-back" onclick="showHome()">← Kembali ke Beranda</button>
+        <h2 style="margin-top:1rem">Al-Qur’an 30 Juz</h2>
+        <p>Pilih salah satu juz untuk membaca teks Arab sesuai tulisan Utsmani. Fitur ini menampilkan teks Arab saja, tanpa terjemahan dan tanpa murottal.</p>
+      </div>
+      <div class="feature-panel" id="juz-panel">
+        <h3>Daftar Juz</h3>
+        <div class="juz-list" id="juz-list"></div>
+        <div id="juz-content" class="feature-result"></div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <script>
+    const quranData = {
+      tauhid: {
+        title: "Tauhid",
+        desc: "Keesaan Allah SWT dalam penciptaan, kekuasaan, dan peribadatan.",
+        verses: [
+          { ref: "QS. Al-Ikhlas: 1-4", arab: "قُلْ هُوَ اللّٰهُ اَحَدٌۚ اَللّٰهُ الصَّمَدُۚ لَمْ يَلِدْ وَلَمْ يُوْلَدْۙ وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ", arti: "Katakanlah (Nabi Muhammad), 'Dialah Allah Yang Maha Esa. Allah tempat meminta segala sesuatu. Dia tidak beranak dan tidak pula diperanakkan, serta tidak ada sesuatu pun yang setara dengan-Nya.'" },
+          { ref: "QS. Al-Baqarah: 163", arab: "وَاِلٰهُكُمْ اِلٰهٌ وَّاحِدٌۚ لَآ اِلٰهَ اِلَّا هُوَ الرَّحْمٰنُ الرَّحِيْمُ", arti: "Tuhan kamu adalah Tuhan Yang Maha Esa. Tidak ada tuhan selain Dia, Yang Maha Pengasih lagi Maha Penyayang." },
+          { ref: "QS. Al-Baqarah: 255", arab: "اَللّٰهُ لَآ اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّوْمُ ەۚ لَا تَأْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌۗ", arti: "Allah, tidak ada tuhan selain Dia, Yang Mahahidup lagi terus-menerus mengurus (makhluk-Nya). Dia tidak dilanda oleh kantuk dan tidak (pula) oleh tidur." },
+          { ref: "QS. Al-Anbiya: 22", arab: "لَوْ كَانَ فِيْهِمَآ اٰلِهَةٌ اِلَّا اللّٰهُ لَفَسَدَتَاۚ فَسُبْحٰنَ اللّٰهِ رَبِّ الْعَرْشِ عَمَّا يَصِفُوْنَ", arti: "Seandainya pada keduanya (langit dan bumi) ada tuhan-tuhan selain Allah, tentu keduanya telah binasa. Mahasuci Allah yang memiliki ‘Arasy dari apa yang mereka sifatkan." },
+          { ref: "QS. Az-Zariyat: 56", arab: "وَمَا خَلَقْتُ الْجِنَّ وَالْاِنْسَ اِلَّا لِيَعْبُدُوْنِ", arti: "Tidaklah Aku menciptakan jin dan manusia kecuali untuk beribadah kepada-Ku." },
+          { ref: "QS. Al-Hasyr: 22", arab: "هُوَ اللّٰهُ الَّذِيْ لَآ اِلٰهَ اِلَّا هُوَۚ عٰلِمُ الْغَيْبِ وَالشَّهَادَةِۚ هُوَ الرَّحْمٰنُ الرَّحِيْمُ", arti: "Dialah Allah Yang tidak ada tuhan selain Dia. Yang Mengetahui yang gaib dan yang nyata. Dialah Yang Maha Pengasih lagi Maha Penyayang." },
+          { ref: "QS. Al-Fatihah: 5", arab: "اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُۗ", arti: "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan." },
+          { ref: "QS. Al-An'am: 102", arab: "ذٰلِكُمُ اللّٰهُ رَبُّكُمْۚ لَآ اِلٰهَ اِلَّا هُوَۚ خَالِقُ كُلِّ شَيْءٍ", arti: "Itulah Allah, Tuhanmu. Tidak ada tuhan selain Dia, Pencipta segala sesuatu." },
+          { ref: "QS. Taha: 14", arab: "اِنَّنِيْٓ اَنَا اللّٰهُ لَآ اِلٰهَ اِلَّآ اَنَا۠ فَاعْبُدْنِيْ", arti: "Sesungguhnya Aku adalah Allah. Tidak ada tuhan selain Aku. Maka sembahlah Aku." },
+          { ref: "QS. Al-Baqarah: 21", arab: "يٰٓاَيُّهَا النَّاسُ اعْبُدُوْا رَبَّكُمُ الَّذِيْ خَلَقَكُمْ", arti: "Wahai manusia, sembahlah Tuhanmu yang telah menciptakan kamu." }
+        ]
+      },
+      kenabian: {
+        title: "Kenabian",
+        desc: "Risalah para nabi dan rasul sebagai pembawa petunjuk bagi umat manusia.",
+        verses: [
+          { ref: "QS. Al-Anbiya: 107", arab: "وَمَآ اَرْسَلْنٰكَ اِلَّا رَحْمَةً لِّلْعٰلَمِيْنَ", arti: "Kami tidak mengutus engkau (Nabi Muhammad), kecuali sebagai rahmat bagi seluruh alam." },
+          { ref: "QS. Al-Ahzab: 40", arab: "مَا كَانَ مُحَمَّدٌ اَبَآ اَحَدٍ مِّنْ رِّجَالِكُمْ وَلٰكِنْ رَّسُوْلَ اللّٰهِ وَخَاتَمَ النَّبِيّٖنَۗ", arti: "Muhammad itu bukanlah bapak dari seseorang di antara kamu, melainkan dia adalah utusan Allah dan penutup para nabi." },
+          { ref: "QS. Al-Ahzab: 21", arab: "لَقَدْ كَانَ لَكُمْ فِيْ رَسُوْلِ اللّٰهِ اُسْوَةٌ حَسَنَةٌ لِّمَنْ كَانَ يَرْجُوا اللّٰهَ وَالْيَوْمَ الْاٰخِرَ", arti: "Sungguh, pada (diri) Rasulullah benar-benar ada suri teladan yang baik bagimu, (yaitu) bagi orang yang mengharap (rahmat) Allah dan (kedatangan) hari Kiamat." },
+          { ref: "QS. An-Nahl: 36", arab: "وَلَقَدْ بَعَثْنَا فِيْ كُلِّ اُمَّةٍ رَّسُوْلًا اَنِ اعْبُدُوا اللّٰهَ وَاجْتَنِبُوا الطَّاغُوْتَۚ", arti: "Sungguh, Kami telah mengutus seorang rasul untuk setiap umat (untuk menyerukan), 'Sembahlah Allah dan jauhilah tagut.'" },
+          { ref: "QS. Al-Baqarah: 285", arab: "اٰمَنَ الرَّسُوْلُ بِمَآ اُنْزِلَ اِلَيْهِ مِنْ رَّبِّهٖ وَالْمُؤْمِنُوْنَۗ كُلٌّ اٰمَنَ بِاللّٰهِ وَمَلٰۤىِٕكَتِهٖ وَكُتُبِهٖ وَرُسُلِهٖۗ", arti: "Rasul (Muhammad) beriman pada apa (Al-Qur'an) yang diturunkan kepadanya dari Tuhannya, demikian pula orang-orang mukmin. Semuanya beriman kepada Allah, malaikat-malaikat-Nya, kitab-kitab-Nya, dan rasul-rasul-Nya." },
+          { ref: "QS. Al-Qalam: 4", arab: "وَاِنَّكَ لَعَلٰى خُلُقٍ عَظِيْمٍ", arti: "Sesungguhnya engkau benar-benar berbudi pekerti yang agung." },
+          { ref: "QS. An-Nisa: 165", arab: "رُسُلًا مُّبَشِّرِيْنَ وَمُنْذِرِيْنَ لِئَلَّا يَكُوْنَ لِلنَّاسِ عَلَى اللّٰهِ حُجَّةٌ ۢ بَعْدَ الرُّسُلِۗ", arti: "(Mereka adalah) rasul-rasul pembawa berita gembira dan pemberi peringatan agar tidak ada alasan bagi manusia untuk membantah Allah setelah rasul-rasul itu (diutus)." },
+          { ref: "QS. Al-An'am: 48", arab: "وَمَا نُرْسِلُ الْمُرْسَلِيْنَ اِلَّا مُبَشِّرِيْنَ وَمُنْذِرِيْنَ", arti: "Kami tidak mengutus para rasul melainkan sebagai pembawa kabar gembira dan pemberi peringatan." },
+          { ref: "QS. Ibrahim: 4", arab: "وَمَآ اَرْسَلْنَا مِنْ رَّسُوْلٍ اِلَّا بِلِسَانِ قَوْمِهٖ لِيُبَيِّنَ لَهُمْ", arti: "Kami tidak mengutus seorang rasul pun, kecuali dengan bahasa kaumnya agar dia dapat menjelaskan kepada mereka." },
+          { ref: "QS. Al-Hadid: 25", arab: "لَقَدْ اَرْسَلْنَا رُسُلَنَا بِالْبَيِّنٰتِ وَاَنْزَلْنَا مَعَهُمُ الْكِتٰبَ", arti: "Sungguh, Kami telah mengutus rasul-rasul Kami dengan bukti-bukti yang nyata dan menurunkan bersama mereka Kitab." }
+        ]
+      },
+      manusia: {
+        title: "Manusia",
+        desc: "Hakikat penciptaan, kemuliaan derajat, dan tujuan hidup manusia di bumi.",
+        verses: [
+          { ref: "QS. At-Tin: 4", arab: "لَقَدْ خَلَقْنَا الْاِنْسَانَ فِيْٓ اَحْسَنِ تَقْوِيْمٍۖ", arti: "Sungguh, Kami benar-benar telah menciptakan manusia dalam bentuk yang sebaik-baiknya." },
+          { ref: "QS. Al-Baqarah: 30", arab: "وَاِذْ قَالَ رَبُّكَ لِلْمَلٰۤىِٕكَةِ ِانِّيْ جَاعِلٌ فِى الْاَرْضِ خَلِيْفَةًۗ", arti: "(Ingatlah) ketika Tuhanmu berfirman kepada para malaikat, 'Aku hendak menjadikan khalifah di bumi.'" },
+          { ref: "QS. Al-Isra: 70", arab: "وَلَقَدْ كَرَّمْنَا بَنِيْٓ اٰدَمَ وَحَمَلْنٰهُمْ فِى الْبَرِّ وَالْبَحْرِ وَرَزَقْنٰهُمْ مِّنَ الطَّيِّبٰتِ", arti: "Sungguh, Kami telah memuliakan anak cucu Adam dan Kami angkut mereka di darat dan di laut, serta Kami anugerahkan kepada mereka rezeki dari yang baik-baik." },
+          { ref: "QS. Al-Mu'minun: 12-13", arab: "وَلَقَدْ خَلَقْنَا الْاِنْسَانَ مِنْ سُلٰلَةٍ مِّنْ طِيْنٍۚ ثُمَّ جَعَلْنٰهُ نُطْفَةً فِيْ قَرَارٍ مَّكِيْنٍۖ", arti: "Sungguh, Kami telah menciptakan manusia dari sari pati (yang berasal) dari tanah. Kemudian, Kami menjadikannya air mani di dalam tempat yang kukuh (rahim)." },
+          { ref: "QS. Al-Baqarah: 286", arab: "لَا يُكَلِّفُ اللّٰهُ نَفْسًا اِلَّا وُسْعَهَاۗ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْۗ", arti: "Allah tidak membebani seseorang, kecuali menurut kesanggupannya. Baginya ada sesuatu (pahala) dari (kebajikan) yang diusahakannya dan atasnya ada (pula) sesuatu (siksa) atas (kejahatan) yang diperbuatnya." },
+          { ref: "QS. Al-Asr: 1-3", arab: "وَالْعَصْرِۙ اِنَّ الْاِنْسَانَ لَفِيْ خُسْرٍۙ اِلَّا الَّذِيْنَ اٰمَنُوْا وَعَمِلُوا الصّٰلِحٰتِ وَتَوَاصَوْا بِالْحَقِّ ەۙ وَتَوَاصَوْا بِالصَّبْرِ", arti: "Demi masa, sesungguhnya manusia benar-benar berada dalam kerugian, kecuali orang-orang yang beriman dan beramal saleh serta saling menasihati untuk kebenaran dan kesabaran." },
+          { ref: "QS. Ar-Ra'd: 11", arab: "اِنَّ اللّٰهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتّٰى يُغَيِّرُوْا مَا بِاَنْفُسِهِمْۗ", arti: "Sesungguhnya Allah tidak mengubah keadaan suatu kaum hingga mereka mengubah apa yang ada pada diri mereka." },
+          { ref: "QS. Adz-Dzariyat: 21", arab: "وَفِيْٓ اَنْفُسِكُمْۗ اَفَلَا تُبْصِرُوْنَ", arti: "Dan juga pada dirimu sendiri. Maka, apakah kamu tidak memperhatikan?" },
+          { ref: "QS. Al-Insan: 2", arab: "اِنَّا خَلَقْنَا الْاِنْسَانَ مِنْ نُّطْفَةٍ اَمْشَاجٍ نَّبْتَلِيْهِ", arti: "Sesungguhnya Kami telah menciptakan manusia dari setetes mani yang bercampur untuk mengujinya." },
+          { ref: "QS. Al-Balad: 4", arab: "لَقَدْ خَلَقْنَا الْاِنْسَانَ فِيْ كَبَدٍ", arti: "Sungguh, Kami telah menciptakan manusia berada dalam susah payah." }
+        ]
+      },
+      sosial: {
+        title: "Sosial",
+        desc: "Persaudaraan, toleransi, tolong-menolong, dan keharmonisan bermasyarakat.",
+        verses: [
+          { ref: "QS. Al-Hujurat: 13", arab: "يٰٓاَيُّهَا النَّاسُ اِنَّا خَلَقْنٰكُمْ مِّنْ ذَكَرٍ وَّاُنْثٰى وَجَعَلْنٰكُمْ شُعُوْبًا وَّقَبَاۤىِٕلَ لِتَعَارَفُوْاۚ", arti: "Wahai manusia, sesungguhnya Kami telah menciptakan kamu dari seorang laki-laki dan perempuan. Kemudian, Kami menjadikan kamu berbangsa-bangsa dan bersuku-suku agar kamu saling mengenal." },
+          { ref: "QS. Al-Hujurat: 10", arab: "اِنَّمَا الْمُؤْمِنُوْنَ اِخْوَةٌ فَاَصْلِحُوْا بَيْنَ اَخَوَيْكُمْ وَاتَّقُوا اللّٰهَ لَعَلَّكُمْ تُرْحَمُوْنَ", arti: "Sesungguhnya orang-orang mukmin itu bersaudara, karena itu damaikanlah kedua saudaramu (yang bertikai) dan bertakwalah kepada Allah agar kamu dirahmati." },
+          { ref: "QS. Al-Ma'idah: 2", arab: "وَتَعَاوَنُوْا عَلَى الْبِرِّ وَالتَّقْوٰىۖ وَلَا تَعَاوَنُوْا عَلَى الْاِثْمِ وَالْعُدْوَانِۖ", arti: "Tolong-menolonglah kamu dalam (mengerjakan) kebajikan dan takwa, dan jangan tolong-menolong dalam berbuat dosa dan permusuhan." },
+          { ref: "QS. Ali 'Imran: 103", arab: "وَاعْتَصِمُوْا بِحَبْلِ اللّٰهِ جَمِيْعًا وَّلَا تَفَرَّقُوْاۖ", arti: "Berpegangteguhlah kamu semuanya pada tali (agama) Allah, dan janganlah kamu bercerai-berai." },
+          { ref: "QS. Al-Mumtahanah: 8", arab: "لَا يَنْهٰىكُمُ اللّٰهُ عَنِ الَّذِيْنَ لَمْ يُقَاتِلُوْكُمْ فِى الدِّيْنِ وَلَمْ يُخْرِجُوْكُمْ مِّنْ دِيَارِكُمْ اَنْ تَبَرُّوْهُمْ وَتُقْسِطُوْٓا اِلَيْهِمْۗ", arti: "Allah tidak melarang kamu berbuat baik dan berlaku adil terhadap orang-orang yang tidak memerangimu dalam urusan agama dan tidak mengusir kamu dari kampung halamanmu." },
+          { ref: "QS. An-Nisa: 36", arab: "وَبِالْوَالِدَيْنِ اِحْسَانًا وَّبِذِى الْقُرْبٰى وَالْيَتٰمٰى وَالْمَسٰكِيْنِ وَالْجَارِ ذِى الْقُرْبٰى وَالْجَارِ الْجُنُبِ", arti: "Berbuat baiklah kepada kedua orang tua, karib kerabat, anak-anak yatim, orang-orang miskin, tetangga dekat dan tetangga jauh." },
+          { ref: "QS. Al-Hujurat: 11", arab: "يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوْا لَا يَسْخَرْ قَوْمٌ مِّنْ قَوْمٍ عَسٰٓى اَنْ يَّكُوْنُوْا خَيْرًا مِّنْهُمْ", arti: "Wahai orang-orang yang beriman, janganlah suatu kaum mengolok-olok kaum yang lain (karena) boleh jadi mereka (yang diolok-olok) itu lebih baik daripada mereka (yang mengolok-olok)." },
+          { ref: "QS. Al-Hujurat: 12", arab: "وَلَا يَغْتَبْ بَّعْضُكُمْ بَعْضًاۗ", arti: "Janganlah sebagian kamu menggunjing sebagian yang lain." },
+          { ref: "QS. An-Nisa: 1", arab: "وَاتَّقُوا اللّٰهَ الَّذِيْ تَسَاۤءَلُوْنَ بِهٖ وَالْاَرْحَامَ", arti: "Bertakwalah kepada Allah yang dengan nama-Nya kamu saling meminta, dan peliharalah hubungan kekeluargaan." },
+          { ref: "QS. Al-Ma'idah: 32", arab: "وَمَنْ اَحْيَاهَا فَكَاَنَّمَآ اَحْيَا النَّاسَ جَمِيْعًا", arti: "Siapa yang memelihara kehidupan seorang manusia, seakan-akan dia telah memelihara kehidupan semua manusia." }
+        ]
+      },
+
+      ibadah: {
+        title: "Ibadah",
+        desc: "Kewajiban dan tuntunan ibadah untuk mendekatkan diri kepada Allah.",
+        verses: [
+          { ref: "QS. Al-Baqarah: 43", arab: "وَاَقِيْمُوا الصَّلٰوةَ وَاٰتُوا الزَّكٰوةَ وَارْكَعُوْا مَعَ الرّٰكِعِيْنَ", arti: "Tegakkanlah salat, tunaikanlah zakat, dan rukuklah beserta orang-orang yang rukuk." },
+          { ref: "QS. Al-Baqarah: 183", arab: "يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوْا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِيْنَ مِنْ قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُوْنَ", arti: "Wahai orang-orang yang beriman, diwajibkan atas kamu berpuasa sebagaimana diwajibkan atas orang-orang sebelum kamu agar kamu bertakwa." },
+          { ref: "QS. Al-Ankabut: 45", arab: "اِنَّ الصَّلٰوةَ تَنْهٰى عَنِ الْفَحْشَاۤءِ وَالْمُنْكَرِ", arti: "Sesungguhnya salat itu mencegah dari perbuatan keji dan mungkar." },
+          { ref: "QS. Ali 'Imran: 97", arab: "وَلِلّٰهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ اِلَيْهِ سَبِيْلًا", arti: "Di antara kewajiban manusia terhadap Allah adalah melaksanakan ibadah haji ke Baitullah bagi yang mampu." },
+          { ref: "QS. Al-An'am: 162", arab: "قُلْ اِنَّ صَلَاتِيْ وَنُسُكِيْ وَمَحْيَايَ وَمَمَاتِيْ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ", arti: "Katakanlah, sesungguhnya salatku, ibadahku, hidupku, dan matiku hanyalah untuk Allah, Tuhan seluruh alam." },
+          { ref: "QS. Al-Bayyinah: 5", arab: "وَمَآ اُمِرُوْٓا اِلَّا لِيَعْبُدُوا اللّٰهَ مُخْلِصِيْنَ لَهُ الدِّيْنَ", arti: "Mereka tidak diperintah, kecuali untuk menyembah Allah dengan mengikhlaskan ketaatan kepada-Nya." },
+          { ref: "QS. Al-Baqarah: 110", arab: "وَاَقِيْمُوا الصَّلٰوةَ وَاٰتُوا الزَّكٰوةَ", arti: "Tegakkanlah salat dan tunaikanlah zakat." },
+          { ref: "QS. Al-Baqarah: 196", arab: "وَاَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلّٰهِ", arti: "Sempurnakanlah ibadah haji dan umrah karena Allah." },
+          { ref: "QS. Al-Jumu'ah: 10", arab: "فَاِذَا قُضِيَتِ الصَّلٰوةُ فَانْتَشِرُوْا فِى الْاَرْضِ وَابْتَغُوْا مِنْ فَضْلِ اللّٰهِ", arti: "Apabila salat telah dilaksanakan, bertebaranlah kamu di bumi dan carilah karunia Allah." },
+          { ref: "QS. Al-Ankabut: 17", arab: "فَاعْبُدُوا اللّٰهَ وَاشْكُرُوْا لَهٗ", arti: "Sembahlah Allah dan bersyukurlah kepada-Nya." }
+        ]
+      },
+      akhlaq: {
+        title: "Akhlaq", desc: "Nilai-nilai perilaku terpuji dalam kehidupan sehari-hari.",
+        verses: [
+          { ref: "QS. Al-Qalam: 4", arab: "وَاِنَّكَ لَعَلٰى خُلُقٍ عَظِيْمٍ", arti: "Sesungguhnya engkau benar-benar berbudi pekerti yang agung." },
+          { ref: "QS. An-Nahl: 90", arab: "اِنَّ اللّٰهَ يَأْمُرُ بِالْعَدْلِ وَالْاِحْسَانِ وَاِيْتَاۤئِ ذِى الْقُرْبٰى", arti: "Sesungguhnya Allah menyuruh berlaku adil, berbuat kebajikan, dan memberikan bantuan kepada kerabat." },
+          { ref: "QS. Al-Isra: 23", arab: "وَبِالْوَالِدَيْنِ اِحْسَانًا", arti: "Dan hendaklah kamu berbuat baik kepada kedua orang tua." },
+          { ref: "QS. Al-Isra: 37", arab: "وَلَا تَمْشِ فِى الْاَرْضِ مَرَحًا", arti: "Janganlah engkau berjalan di bumi ini dengan sombong." },
+          { ref: "QS. Luqman: 18", arab: "وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ وَلَا تَمْشِ فِى الْاَرْضِ مَرَحًا", arti: "Janganlah memalingkan wajah dari manusia karena sombong dan janganlah berjalan di bumi dengan angkuh." },
+          { ref: "QS. Ali 'Imran: 134", arab: "وَالْكٰظِمِيْنَ الْغَيْظَ وَالْعَافِيْنَ عَنِ النَّاسِ", arti: "Orang-orang yang menahan amarah dan memaafkan kesalahan orang lain." },
+          { ref: "QS. Fussilat: 34", arab: "اِدْفَعْ بِالَّتِيْ هِيَ اَحْسَنُ", arti: "Tolaklah kejahatan dengan cara yang lebih baik." },
+          { ref: "QS. Al-Furqan: 63", arab: "وَعِبَادُ الرَّحْمٰنِ الَّذِيْنَ يَمْشُوْنَ عَلَى الْاَرْضِ هَوْنًا", arti: "Hamba-hamba Tuhan Yang Maha Pengasih adalah orang-orang yang berjalan di bumi dengan rendah hati." },
+          { ref: "QS. Al-Ahzab: 70", arab: "يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوا اتَّقُوا اللّٰهَ وَقُوْلُوْا قَوْلًا سَدِيْدًا", arti: "Wahai orang-orang yang beriman, bertakwalah kepada Allah dan ucapkanlah perkataan yang benar." },
+          { ref: "QS. Al-Hujurat: 11", arab: "وَلَا تَلْمِزُوْٓا اَنْفُسَكُمْ وَلَا تَنَابَزُوْا بِالْاَلْقَابِ", arti: "Janganlah saling mencela dan jangan saling memanggil dengan gelar-gelar yang buruk." }
+        ]
+      },
+      hukum: {
+        title: "Hukum", desc: "Prinsip keadilan dan aturan dalam kehidupan umat manusia.",
+        verses: [
+          { ref: "QS. An-Nisa: 58", arab: "اِنَّ اللّٰهَ يَأْمُرُكُمْ اَنْ تُؤَدُّوا الْاَمٰنٰتِ اِلٰٓى اَهْلِهَا وَاِذَا حَكَمْتُمْ بَيْنَ النَّاسِ اَنْ تَحْكُمُوْا بِالْعَدْلِ", arti: "Sesungguhnya Allah menyuruh kamu menyampaikan amanah kepada yang berhak menerimanya dan apabila menetapkan hukum di antara manusia, hendaklah kamu menetapkannya dengan adil." },
+          { ref: "QS. Al-Ma'idah: 8", arab: "اِعْدِلُوْا هُوَ اَقْرَبُ لِلتَّقْوٰى", arti: "Berlaku adillah, karena adil itu lebih dekat kepada takwa." },
+          { ref: "QS. Al-Baqarah: 188", arab: "وَلَا تَأْكُلُوْٓا اَمْوَالَكُمْ بَيْنَكُمْ بِالْبَاطِلِ", arti: "Janganlah kamu makan harta di antara kamu dengan jalan yang batil." },
+          { ref: "QS. An-Nisa: 135", arab: "كُوْنُوْا قَوَّامِيْنَ بِالْقِسْطِ شُهَدَاۤءَ لِلّٰهِ", arti: "Jadilah penegak keadilan dan saksi karena Allah." },
+          { ref: "QS. Al-Ma'idah: 45", arab: "وَمَنْ لَّمْ يَحْكُمْ بِمَآ اَنْزَلَ اللّٰهُ فَاُولٰۤىِٕكَ هُمُ الظّٰلِمُوْنَ", arti: "Siapa yang tidak memutuskan perkara menurut apa yang diturunkan Allah, mereka itulah orang-orang zalim." },
+          { ref: "QS. Asy-Syura: 15", arab: "وَاُمِرْتُ لِاَعْدِلَ بَيْنَكُمْ", arti: "Aku diperintahkan agar berlaku adil di antara kamu." },
+          { ref: "QS. Al-Baqarah: 179", arab: "وَلَكُمْ فِى الْقِصَاصِ حَيٰوةٌ يّٰٓاُولِى الْاَلْبَابِ", arti: "Dalam qisas itu terdapat jaminan kehidupan bagimu, wahai orang-orang yang berakal." },
+          { ref: "QS. An-Nisa: 59", arab: "اَطِيْعُوا اللّٰهَ وَاَطِيْعُوا الرَّسُوْلَ وَاُولِى الْاَمْرِ مِنْكُمْ", arti: "Taatilah Allah, taatilah Rasul, dan pemegang kekuasaan di antara kamu." },
+          { ref: "QS. Al-Baqarah: 256", arab: "لَآ اِكْرَاهَ فِى الدِّيْنِ", arti: "Tidak ada paksaan dalam (menganut) agama." },
+          { ref: "QS. Al-Mumtahanah: 8", arab: "اِنَّ اللّٰهَ يُحِبُّ الْمُقْسِطِيْنَ", arti: "Sesungguhnya Allah mencintai orang-orang yang berlaku adil." }
+        ]
+      },
+      muamalah: {
+        title: "Muamalah", desc: "Pedoman Al-Qur'an dalam hubungan ekonomi dan transaksi antarmanusia.",
+        verses: [
+          { ref: "QS. Al-Baqarah: 275", arab: "وَاَحَلَّ اللّٰهُ الْبَيْعَ وَحَرَّمَ الرِّبٰوا", arti: "Allah telah menghalalkan jual beli dan mengharamkan riba." },
+          { ref: "QS. Al-Baqarah: 282", arab: "يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوْٓا اِذَا تَدَايَنْتُمْ بِدَيْنٍ اِلٰٓى اَجَلٍ مُّسَمًّى فَاكْتُبُوْهُ", arti: "Wahai orang-orang yang beriman, apabila kamu berutang piutang untuk waktu yang ditentukan, hendaklah kamu mencatatnya." },
+          { ref: "QS. An-Nisa: 29", arab: "لَا تَأْكُلُوْٓا اَمْوَالَكُمْ بَيْنَكُمْ بِالْبَاطِلِ اِلَّآ اَنْ تَكُوْنَ تِجَارَةً عَنْ تَرَاضٍ مِّنْكُمْ", arti: "Janganlah kamu saling memakan harta sesamamu dengan jalan yang batil, kecuali melalui perdagangan atas dasar suka sama suka." },
+          { ref: "QS. Al-Baqarah: 279", arab: "فَاِنْ لَّمْ تَفْعَلُوْا فَأْذَنُوْا بِحَرْبٍ مِّنَ اللّٰهِ وَرَسُوْلِهٖ", arti: "Jika kamu tidak melaksanakannya, ketahuilah akan ada perang dari Allah dan Rasul-Nya (terkait riba)." },
+          { ref: "QS. An-Nisa: 32", arab: "وَلَا تَتَمَنَّوْا مَا فَضَّلَ اللّٰهُ بِهٖ بَعْضَكُمْ عَلٰى بَعْضٍ", arti: "Janganlah kamu iri hati terhadap karunia yang telah dilebihkan Allah kepada sebagian kamu atas sebagian yang lain." },
+          { ref: "QS. Al-Baqarah: 267", arab: "اَنْفِقُوْا مِنْ طَيِّبٰتِ مَا كَسَبْتُمْ", arti: "Infakkanlah sebagian dari hasil usahamu yang baik-baik." },
+          { ref: "QS. Al-Baqarah: 280", arab: "وَاِنْ كَانَ ذُوْ عُسْرَةٍ فَنَظِرَةٌ اِلٰى مَيْسَرَةٍ", arti: "Jika orang yang berutang itu dalam kesulitan, berilah tenggang waktu sampai dia memperoleh kelapangan." },
+          { ref: "QS. Al-Mutaffifin: 1", arab: "وَيْلٌ لِّلْمُطَفِّفِيْنَ", arti: "Celakalah orang-orang yang curang dalam menakar dan menimbang." },
+          { ref: "QS. Al-Isra: 35", arab: "وَاَوْفُوا الْكَيْلَ اِذَا كِلْتُمْ وَزِنُوْا بِالْقِسْطَاسِ الْمُسْتَقِيْمِ", arti: "Sempurnakanlah takaran apabila kamu menakar dan timbanglah dengan timbangan yang benar." },
+          { ref: "QS. Al-Hasyr: 7", arab: "كَيْ لَا يَكُوْنَ دُوْلَةًۢ بَيْنَ الْاَغْنِيَاۤءِ مِنْكُمْ", arti: "Agar harta itu tidak hanya beredar di antara orang-orang kaya saja di antara kamu." }
+        ]
+      },
+      sejarah: {
+        title: "Sejarah Umat", desc: "Kisah umat terdahulu sebagai pelajaran dan renungan.",
+        verses: [
+          { ref: "QS. Yusuf: 111", arab: "لَقَدْ كَانَ فِيْ قَصَصِهِمْ عِبْرَةٌ لِّاُولِى الْاَلْبَابِ", arti: "Sungguh, pada kisah-kisah mereka itu terdapat pelajaran bagi orang-orang yang mempunyai akal." },
+          { ref: "QS. Hud: 120", arab: "وَكُلًّا نَّقُصُّ عَلَيْكَ مِنْ اَنْۢبَاۤءِ الرُّسُلِ مَا نُثَبِّتُ بِهٖ فُؤَادَكَ", arti: "Semua kisah rasul Kami ceritakan kepadamu untuk meneguhkan hatimu." },
+          { ref: "QS. Al-A'raf: 176", arab: "فَاقْصُصِ الْقَصَصَ لَعَلَّهُمْ يَتَفَكَّرُوْنَ", arti: "Maka ceritakanlah kisah-kisah itu agar mereka berpikir." },
+          { ref: "QS. Al-Qasas: 3", arab: "نَتْلُوْا عَلَيْكَ مِنْ نَّبَاِ مُوْسٰى وَفِرْعَوْنَ بِالْحَقِّ", arti: "Kami membacakan kepadamu sebagian kisah Musa dan Fir'aun dengan sebenarnya." },
+          { ref: "QS. Al-An'am: 6", arab: "اَلَمْ يَرَوْا كَمْ اَهْلَكْنَا مِنْ قَبْلِهِمْ مِّنْ قَرْنٍ", arti: "Tidakkah mereka memperhatikan berapa banyak generasi sebelum mereka yang telah Kami binasakan?" },
+          { ref: "QS. Al-Anbiya: 76", arab: "وَنُوْحًا اِذْ نَادٰى مِنْ قَبْلُ فَاسْتَجَبْنَا لَهٗ", arti: "(Ingatlah) Nuh ketika dia berdoa sebelum itu, lalu Kami memperkenankan doanya." },
+          { ref: "QS. Al-Ankabut: 14", arab: "وَلَقَدْ اَرْسَلْنَا نُوْحًا اِلٰى قَوْمِهٖ فَلَبِثَ فِيْهِمْ اَلْفَ سَنَةٍ اِلَّا خَمْسِيْنَ عَامًا", arti: "Sungguh, Kami telah mengutus Nuh kepada kaumnya, lalu dia tinggal bersama mereka selama seribu tahun kurang lima puluh tahun." },
+          { ref: "QS. Yunus: 92", arab: "فَالْيَوْمَ نُنَجِّيْكَ بِبَدَنِكَ لِتَكُوْنَ لِمَنْ خَلْفَكَ اٰيَةً", arti: "Pada hari ini Kami selamatkan jasadmu agar engkau menjadi pelajaran bagi orang-orang sesudahmu." },
+          { ref: "QS. Al-Kahf: 13", arab: "نَحْنُ نَقُصُّ عَلَيْكَ نَبَاَهُمْ بِالْحَقِّ", arti: "Kami ceritakan kepadamu (Nabi Muhammad) kisah mereka dengan sebenarnya." },
+          { ref: "QS. Ghafir: 21", arab: "اَوَلَمْ يَسِيْرُوْا فِى الْاَرْضِ فَيَنْظُرُوْا كَيْفَ كَانَ عَاقِبَةُ الَّذِيْنَ كَانُوْا مِنْ قَبْلِهِمْ", arti: "Tidakkah mereka bepergian di bumi lalu memperhatikan bagaimana kesudahan orang-orang sebelum mereka?" }
+        ]
+      },
+      hariakhir: {
+        title: "Hari Akhir", desc: "Keimanan terhadap kebangkitan, perhitungan amal, surga, dan neraka.",
+        verses: [
+          { ref: "QS. Al-Zalzalah: 7-8", arab: "فَمَنْ يَّعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَّرَهٗ ۚ وَمَنْ يَّعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَّرَهٗ", arti: "Siapa yang mengerjakan kebaikan seberat zarah, dia akan melihat balasannya. Siapa yang mengerjakan kejahatan seberat zarah, dia akan melihat balasannya." },
+          { ref: "QS. Ali 'Imran: 185", arab: "كُلُّ نَفْسٍ ذَاۤىِٕقَةُ الْمَوْتِ", arti: "Setiap yang bernyawa akan merasakan mati." },
+          { ref: "QS. Al-Qari'ah: 6-7", arab: "فَاَمَّا مَنْ ثَقُلَتْ مَوَازِيْنُهٗ ۙ فَهُوَ فِيْ عِيْشَةٍ رَّاضِيَةٍ", arti: "Adapun orang yang berat timbangan kebaikannya, dia berada dalam kehidupan yang memuaskan." },
+          { ref: "QS. Al-Hajj: 7", arab: "وَاَنَّ السَّاعَةَ اٰتِيَةٌ لَّا رَيْبَ فِيْهَا", arti: "Sesungguhnya hari Kiamat pasti datang, tidak ada keraguan tentangnya." },
+          { ref: "QS. Az-Zumar: 68", arab: "وَنُفِخَ فِى الصُّوْرِ فَصَعِقَ مَنْ فِى السَّمٰوٰتِ وَمَنْ فِى الْاَرْضِ", arti: "Sangkakala ditiup, maka matilah semua yang di langit dan di bumi." },
+          { ref: "QS. Al-Kahf: 49", arab: "وَوُضِعَ الْكِتٰبُ فَتَرَى الْمُجْرِمِيْنَ مُشْفِقِيْنَ مِمَّا فِيْهِ", arti: "Kitab (catatan amal) diletakkan, lalu engkau akan melihat orang-orang yang berdosa merasa takut terhadap isinya." },
+          { ref: "QS. Al-Qiyamah: 1", arab: "لَآ اُقْسِمُ بِيَوْمِ الْقِيٰمَةِ", arti: "Aku bersumpah demi hari Kiamat." },
+          { ref: "QS. Al-Ghasyiyah: 2-3", arab: "وُجُوْهٌ يَّوْمَىِٕذٍ خَاشِعَةٌ ۙ عَامِلَةٌ نَّاصِبَةٌ", arti: "Pada hari itu ada wajah-wajah yang tertunduk, bekerja keras lagi kepayahan." },
+          { ref: "QS. Al-Infitar: 10-12", arab: "وَاِنَّ عَلَيْكُمْ لَحٰفِظِيْنَ ۙ كِرَامًا كَاتِبِيْنَ", arti: "Sesungguhnya ada (malaikat-malaikat) yang mengawasi kamu, yang mulia dan mencatat (amal perbuatanmu)." },
+          { ref: "QS. Al-Baqarah: 281", arab: "وَاتَّقُوْا يَوْمًا تُرْجَعُوْنَ فِيْهِ اِلَى اللّٰهِ", arti: "Takutlah pada hari ketika kamu semua dikembalikan kepada Allah." }
+        ]
+      },
+      pendidikan: { title: "Pendidikan", desc: "Petunjuk Al-Qur'an tentang belajar, mengajar, dan pembentukan karakter.", verses: [
+{ ref: "QS. Al-'Alaq: 1", arab: '', arti: '' },
+{ ref: "QS. Taha: 114", arab: '', arti: '' },
+{ ref: "QS. Al-Mujadilah: 11", arab: '', arti: '' },
+{ ref: "QS. Az-Zumar: 9", arab: '', arti: '' },
+{ ref: "QS. Al-Baqarah: 269", arab: '', arti: '' },
+{ ref: "QS. Al-Ankabut: 43", arab: '', arti: '' },
+{ ref: "QS. Al-Isra: 36", arab: '', arti: '' }
+] },
+      ilmu: { title: "Ilmu dan Pengetahuan", desc: "Keutamaan ilmu, berpikir, membaca, dan mencari kebenaran.", verses: [
+{ ref: "QS. Al-Mujadilah: 11", arab: '', arti: '' },
+{ ref: "QS. Taha: 114", arab: '', arti: '' },
+{ ref: "QS. Az-Zumar: 9", arab: '', arti: '' },
+{ ref: "QS. Al-'Alaq: 1", arab: '', arti: '' },
+{ ref: "QS. Ali 'Imran: 190", arab: '', arti: '' },
+{ ref: "QS. Al-Isra: 36", arab: '', arti: '' },
+{ ref: "QS. Fatir: 28", arab: '', arti: '' }
+] },
+      keluarga: { title: "Keluarga", desc: "Tanggung jawab, kasih sayang, dan hubungan baik dalam keluarga.", verses: [
+{ ref: "QS. At-Tahrim: 6", arab: '', arti: '' },
+{ ref: "QS. Luqman: 13", arab: '', arti: '' },
+{ ref: "QS. Luqman: 14", arab: '', arti: '' },
+{ ref: "QS. Al-Isra: 23", arab: '', arti: '' },
+{ ref: "QS. Al-Furqan: 74", arab: '', arti: '' },
+{ ref: "QS. An-Nisa: 1", arab: '', arti: '' },
+{ ref: "QS. Ar-Rum: 21", arab: '', arti: '' }
+] },
+      kesabaran: { title: "Kesabaran", desc: "Tuntunan untuk bersabar dan tetap teguh dalam menghadapi ujian.", verses: [
+{ ref: "QS. Al-Baqarah: 153", arab: '', arti: '' },
+{ ref: "QS. Al-Baqarah: 155", arab: '', arti: '' },
+{ ref: "QS. Az-Zumar: 10", arab: '', arti: '' },
+{ ref: "QS. Hud: 115", arab: '', arti: '' },
+{ ref: "QS. Ali 'Imran: 200", arab: '', arti: '' },
+{ ref: "QS. Al-Insyirah: 5", arab: '', arti: '' },
+{ ref: "QS. Al-Insyirah: 6", arab: '', arti: '' }
+] },
+      syukur: { title: "Syukur", desc: "Kesadaran untuk mengakui nikmat Allah dan menggunakannya dalam kebaikan.", verses: [
+{ ref: "QS. Ibrahim: 7", arab: '', arti: '' },
+{ ref: "QS. Luqman: 12", arab: '', arti: '' },
+{ ref: "QS. An-Nahl: 18", arab: '', arti: '' },
+{ ref: "QS. Al-Baqarah: 152", arab: '', arti: '' },
+{ ref: "QS. An-Nahl: 114", arab: '', arti: '' },
+{ ref: "QS. Saba': 13", arab: '', arti: '' },
+{ ref: "QS. Az-Zumar: 7", arab: '', arti: '' }
+] },
+      doa: { title: "Doa", desc: "Ayat-ayat tentang berdoa, memohon pertolongan, dan mengingat Allah.", verses: [
+{ ref: "QS. Al-Baqarah: 186", arab: '', arti: '' },
+{ ref: "QS. Ghafir: 60", arab: '', arti: '' },
+{ ref: "QS. Al-A'raf: 55", arab: '', arti: '' },
+{ ref: "QS. Al-Anbiya: 87", arab: '', arti: '' },
+{ ref: "QS. Al-Furqan: 77", arab: '', arti: '' },
+{ ref: "QS. Al-Baqarah: 201", arab: '', arti: '' },
+{ ref: "QS. Al-Anbiya: 83", arab: '', arti: '' }
+] },
+      lingkungan: { title: "Lingkungan", desc: "Amanah manusia dalam menjaga bumi dan tidak membuat kerusakan.", verses: [
+{ ref: "QS. Al-A'raf: 56", arab: '', arti: '' },
+{ ref: "QS. Ar-Rum: 41", arab: '', arti: '' },
+{ ref: "QS. Al-Baqarah: 205", arab: '', arti: '' },
+{ ref: "QS. Al-An'am: 141", arab: '', arti: '' },
+{ ref: "QS. Al-An'am: 38", arab: '', arti: '' },
+{ ref: "QS. Al-Isra: 27", arab: '', arti: '' },
+{ ref: "QS. Hud: 61", arab: '', arti: '' }
+] },
+      kepemimpinan: { title: "Kepemimpinan", desc: "Prinsip amanah, keadilan, musyawarah, dan tanggung jawab pemimpin.", verses: [
+{ ref: "QS. An-Nisa: 58", arab: '', arti: '' },
+{ ref: "QS. An-Nisa: 59", arab: '', arti: '' },
+{ ref: "QS. Asy-Syura: 38", arab: '', arti: '' },
+{ ref: "QS. Al-Baqarah: 30", arab: '', arti: '' },
+{ ref: "QS. Sad: 26", arab: '', arti: '' },
+{ ref: "QS. Al-Hajj: 41", arab: '', arti: '' },
+{ ref: "QS. Al-Qasas: 26", arab: '', arti: '' }
+] },
+      perdamaian: { title: "Perdamaian", desc: "Ajaran Al-Qur'an tentang mendamaikan, berlaku adil, dan menghindari permusuhan.", verses: [
+{ ref: "QS. Al-Hujurat: 9", arab: '', arti: '' },
+{ ref: "QS. Al-Hujurat: 10", arab: '', arti: '' },
+{ ref: "QS. Al-Anfal: 61", arab: '', arti: '' },
+{ ref: "QS. Al-Baqarah: 208", arab: '', arti: '' },
+{ ref: "QS. An-Nisa: 114", arab: '', arti: '' },
+{ ref: "QS. Al-Ma'idah: 8", arab: '', arti: '' },
+{ ref: "QS. Fussilat: 34", arab: '', arti: '' }
+] },
+      ketenangan: { title: "Ketenangan Jiwa", desc: "Ayat-ayat tentang zikir, harapan, dan ketenteraman hati.", verses: [
+{ ref: "QS. Ar-Ra'd: 28", arab: '', arti: '' },
+{ ref: "QS. Al-Fath: 4", arab: '', arti: '' },
+{ ref: "QS. Al-Baqarah: 286", arab: '', arti: '' },
+{ ref: "QS. At-Taubah: 40", arab: '', arti: '' },
+{ ref: "QS. Az-Zumar: 53", arab: '', arti: '' },
+{ ref: "QS. Al-Insyirah: 5", arab: '', arti: '' },
+{ ref: "QS. Al-Insyirah: 6", arab: '', arti: '' }
+] }
+    };
+
+
+    // Ringkasan kisah 25 nabi. Rujukan menunjukkan ayat-ayat terkait, bukan selalu seluruh urutan kisah.
+    const prophetStories = [
+      {name:"Nabi Adam AS",story:"Nabi Adam adalah manusia pertama yang Allah ciptakan. Allah mengajarkan nama-nama kepadanya, lalu Adam dan istrinya menjalani kehidupan di surga sebelum diturunkan ke bumi. Kisah ini mengajarkan pentingnya ilmu, ketaatan, dan segera memohon ampun ketika melakukan kesalahan.",detail:'Allah memuliakan Adam dengan ilmu, sebagaimana terlihat ketika Allah mengajarkan nama-nama kepadanya. Peristiwa ini menunjukkan bahwa ilmu merupakan anugerah penting bagi manusia. Setelah tergelincir karena godaan setan, Adam dan istrinya menyadari kesalahan, menerima petunjuk Allah, dan memohon ampun. Al-Qur’an menampilkan kisah ini sebagai pelajaran tentang tanggung jawab manusia, godaan, dan pintu taubat.',refs:"QS. Al-Baqarah: 30–39; QS. Al-A‘raf: 11–27; QS. Taha: 115–123"},
+      {name:"Nabi Idris AS",story:"Al-Qur’an menyebut Nabi Idris sebagai seorang yang sangat benar dan diangkat ke tempat yang tinggi. Keterangan tentang perjalanan hidupnya tidak dijelaskan secara panjang dalam Al-Qur’an.",detail:'Penyebutan Idris dalam Al-Qur’an sangat singkat, tetapi dua sifat utama ditonjolkan: kejujuran dan kedudukan yang tinggi. Karena keterangan terperinci tentang umat, perjalanan dakwah, dan peristiwa hidupnya tidak dijelaskan dalam Al-Qur’an, bagian-bagian yang tidak memiliki dasar kuat tidak perlu dipastikan sebagai fakta. Kisah Idris mengingatkan pentingnya menjaga kebenaran dan kesungguhan dalam beribadah.',refs:"QS. Maryam: 56–57; QS. Al-Anbiya: 85–86"},
+      {name:"Nabi Nuh AS",story:"Nabi Nuh mengajak kaumnya menyembah Allah selama waktu yang sangat panjang. Namun, banyak dari mereka menolak. Allah kemudian menyelamatkan Nuh dan orang-orang beriman melalui kapal, sedangkan kaum yang tetap ingkar ditimpa banjir.",detail:'Seruan Nuh dilakukan dengan berbagai cara: secara terbuka maupun pribadi, pada waktu malam maupun siang. Ia mengajak kaumnya memohon ampun kepada Allah dan meninggalkan kesyirikan. Penolakan yang berlangsung lama tidak membuatnya berhenti menyampaikan risalah. Ketika datang perintah membuat kapal, Nuh tetap menjalankan perintah Allah meskipun kaumnya mengejek. Keselamatan akhirnya datang bagi Nuh dan orang-orang yang beriman.',refs:"QS. Hud: 25–49; QS. Nuh: 1–28; QS. Al-Qamar: 9–15"},
+      {name:"Nabi Hud AS",story:"Nabi Hud diutus kepada kaum ‘Ad. Ia mengingatkan mereka agar menyembah Allah dan tidak menyombongkan kekuatan yang dimiliki. Ketika mereka tetap menolak, Allah menurunkan azab berupa angin yang sangat dahsyat.",detail:'Kaum ‘Ad dikenal memiliki kekuatan dan kemampuan membangun, tetapi kelebihan itu membuat sebagian mereka berlaku sombong. Hud mengingatkan bahwa kekuatan tidak menjadikan manusia bebas dari pertanggungjawaban di hadapan Allah. Ia juga mengajak mereka memohon ampun dan bertobat agar memperoleh rahmat. Namun, mereka tetap mendustakan risalah. Kisah ini memperlihatkan bahwa kemajuan dan kekuatan harus disertai kerendahan hati serta ketaatan.',refs:"QS. Al-A‘raf: 65–72; QS. Hud: 50–60; QS. Al-Haqqah: 6–8"},
+      {name:"Nabi Saleh AS",story:"Nabi Saleh diutus kepada kaum Samud. Sebagai tanda kekuasaan Allah, diberikan seekor unta betina sebagai mukjizat. Kaumnya diperintahkan untuk tidak mengganggunya, tetapi mereka melanggar perintah tersebut dan akhirnya menerima azab.",detail:'Saleh mengingatkan kaum Samud agar tidak merusak bumi dan tidak menyalahgunakan nikmat yang diberikan Allah. Unta betina menjadi tanda yang harus dihormati dan dibiarkan memperoleh haknya. Ketika kaum tersebut melanggar ketentuan dan menentang peringatan, mereka menghadapi akibat dari pembangkangan itu. Kisah Saleh mengajarkan penghormatan terhadap tanda-tanda Allah, amanah, dan larangan berbuat kerusakan.',refs:"QS. Al-A‘raf: 73–79; QS. Hud: 61–68; QS. Asy-Syams: 11–15"},
+      {name:"Nabi Ibrahim AS",story:"Nabi Ibrahim mengajak ayah dan kaumnya meninggalkan penyembahan berhala. Ia menunjukkan bahwa benda-benda langit tidak layak disembah. Karena keteguhannya, ia menghadapi berbagai ujian, termasuk ketika diperintahkan meninggalkan keluarganya di lembah tandus dan ketika mendapat perintah penyembelihan putranya.",detail:'Perjalanan Ibrahim dipenuhi keteguhan dalam mencari dan membela kebenaran. Ia berdialog dengan ayah dan kaumnya, menolak penyembahan berhala, serta menyampaikan bahwa hanya Allah yang layak disembah. Ia juga menghadapi ujian besar dalam keluarga dan diperintahkan membangun Ka‘bah bersama Ismail. Doa-doanya menunjukkan kepedulian terhadap keturunan dan generasi yang akan datang. Kisah Ibrahim menonjolkan tauhid, keberanian, ketaatan, dan kepasrahan.',refs:"QS. Al-An‘am: 74–83; QS. Al-Anbiya: 51–70; QS. Ibrahim: 35–41; QS. As-Saffat: 99–111"},
+      {name:"Nabi Lut AS",story:"Nabi Lut menyeru kaumnya agar meninggalkan perbuatan keji dan kembali kepada jalan yang benar. Kaumnya menolak nasihat tersebut. Allah kemudian menyelamatkan Lut dan keluarganya yang beriman, kecuali istrinya yang termasuk orang-orang yang tertinggal.",detail:'Lut menyampaikan peringatan dengan jelas dan mengajak kaumnya kembali kepada perilaku yang diridai Allah. Penolakan mereka tidak hanya berupa ketidakpatuhan, tetapi juga sikap menentang dan mengusir orang yang mengingatkan. Ketika keputusan Allah datang, Lut dan orang-orang beriman diselamatkan. Al-Qur’an juga memberi peringatan melalui kisah istrinya yang tidak termasuk golongan yang selamat. Kisah ini menekankan tanggung jawab pribadi dalam memilih iman.',refs:"QS. Al-A‘raf: 80–84; QS. Hud: 77–83; QS. Al-Hijr: 57–77"},
+      {name:"Nabi Ismail AS",story:"Nabi Ismail dikenal sebagai pribadi yang menepati janji dan sabar. Ia membantu Nabi Ibrahim membangun Ka‘bah. Al-Qur’an juga menceritakan kesediaannya menerima perintah Allah ketika ayahnya menyampaikan ujian penyembelihan.",detail:'Ismail tumbuh dalam lingkungan keluarga yang dibangun di atas ketaatan kepada Allah. Ketika Ibrahim menyampaikan mimpi tentang perintah penyembelihan, Ismail menjawab dengan sikap sabar dan bersedia menaati perintah Allah. Allah kemudian menggantinya dengan sembelihan yang besar. Ismail juga ikut membantu Ibrahim meninggikan fondasi Ka‘bah. Rangkaian ini menggambarkan ketaatan, komunikasi yang baik antara ayah dan anak, serta kesediaan berkorban.',refs:"QS. Maryam: 54–55; QS. Al-Baqarah: 125–129; QS. As-Saffat: 100–107"},
+      {name:"Nabi Ishaq AS",story:"Nabi Ishaq adalah putra Nabi Ibrahim yang diberi kabar gembira kelahirannya ketika kedua orang tuanya telah lanjut usia. Allah menjadikannya seorang nabi yang saleh dan memberkahi keturunannya.",detail:'Kabar kelahiran Ishaq datang sebagai berita gembira bagi Ibrahim dan istrinya ketika usia mereka telah lanjut. Peristiwa tersebut menunjukkan bahwa ketentuan Allah tidak dibatasi oleh perkiraan manusia. Ishaq kemudian disebut sebagai nabi yang saleh dan menjadi bagian dari keberlanjutan risalah tauhid dalam keluarga Ibrahim. Al-Qur’an tidak memaparkan seluruh perjalanan hidupnya secara rinci, sehingga kisahnya perlu disampaikan sesuai keterangan yang tersedia.',refs:"QS. Hud: 69–73; QS. Al-Hijr: 51–56; QS. As-Saffat: 112–113"},
+      {name:"Nabi Yaqub AS",story:"Nabi Yaqub adalah ayah Nabi Yusuf. Ia menghadapi perpisahan panjang dengan putranya, tetapi tetap bersabar dan berharap kepada rahmat Allah. Pada akhirnya, Allah mempertemukannya kembali dengan Yusuf.",detail:'Yaqub menunjukkan kasih sayang seorang ayah kepada anak-anaknya, terutama ketika kehilangan Yusuf. Kesedihannya sangat mendalam, tetapi ia tidak berputus asa dari rahmat Allah. Ia mengajarkan anak-anaknya untuk tetap mencari kabar Yusuf dan saudaranya. Pada akhirnya, Allah mempertemukan kembali keluarga itu. Kisah Yaqub mengajarkan kesabaran yang aktif: tetap berdoa, berusaha, dan menjaga harapan kepada Allah.',refs:"QS. Yusuf: 4–18; QS. Yusuf: 83–101"},
+      {name:"Nabi Yusuf AS",story:"Nabi Yusuf mengalami banyak ujian sejak kecil, mulai dari dipisahkan dari keluarganya, dijual, hingga dipenjara. Karena kesabaran dan pertolongan Allah, ia kemudian memperoleh kedudukan penting di Mesir dan kembali bertemu keluarganya.",detail:'Surah Yusuf menggambarkan perjalanan Yusuf sejak mimpi masa kecil, kecemburuan saudara-saudaranya, hingga ia berada di Mesir. Ia menghadapi godaan, fitnah, dan masa penjara, tetapi tetap menjaga kehormatan serta keimanannya. Kemampuan menafsirkan mimpi dan kecakapannya mengelola persediaan menjadikannya dipercaya mengurus perbendaharaan negeri. Ketika bertemu kembali dengan keluarganya, Yusuf memilih memaafkan. Kisah ini menonjolkan kesabaran, integritas, dan pengampunan.',refs:"QS. Yusuf: 4–101"},
+      {name:"Nabi Ayyub AS",story:"Nabi Ayyub diuji dengan kesulitan, tetapi tetap mengingat Allah. Ketika ia berdoa memohon pertolongan, Allah mengabulkan doanya, menghilangkan kesulitannya, dan mengembalikan nikmat kepadanya.",detail:'Al-Qur’an menggambarkan Ayyub sebagai hamba yang sabar dan selalu kembali kepada Allah. Dalam doanya, ia menyampaikan kesulitan yang dialami dengan penuh adab, tanpa kehilangan keyakinan terhadap kasih sayang Allah. Allah mengabulkan doanya dan memulihkan keadaannya. Rincian populer tentang jenis penyakit atau lamanya ujian tidak dijelaskan secara terperinci dalam Al-Qur’an, sehingga tidak perlu ditambahkan sebagai kepastian. Pelajaran utamanya ialah kesabaran dan doa.',refs:"QS. Al-Anbiya: 83–84; QS. Sad: 41–44"},
+      {name:"Nabi Syuaib AS",story:"Nabi Syuaib diutus kepada penduduk Madyan. Ia mengajak mereka menyembah Allah, menyempurnakan takaran dan timbangan, serta tidak merugikan orang lain dalam perdagangan. Sebagian besar kaumnya menolak peringatan tersebut.",detail:'Dakwah Syuaib tidak hanya menyeru kepada tauhid, tetapi juga memperbaiki kehidupan sosial dan ekonomi. Ia melarang kecurangan dalam takaran dan timbangan, mengingatkan agar hak orang lain tidak dikurangi, serta melarang kerusakan di bumi. Seruan ini memperlihatkan bahwa keimanan harus tercermin dalam kejujuran saat bermuamalah. Penolakan kaumnya menjadi peringatan bahwa praktik ekonomi yang zalim bukan persoalan kecil di hadapan Allah.',refs:"QS. Al-A‘raf: 85–93; QS. Hud: 84–95; QS. Asy-Syu‘ara: 176–191"},
+      {name:"Nabi Musa AS",story:"Nabi Musa diutus untuk menghadapi Fir‘aun yang mengaku memiliki kekuasaan besar. Allah memberinya berbagai mukjizat dan menugaskannya mengajak Bani Israil menuju kebenaran. Dengan pertolongan Allah, Musa dan pengikutnya diselamatkan dari kejaran Fir‘aun.",detail:'Sejak bayi, Musa berada dalam perlindungan Allah melalui peristiwa yang membawanya ke lingkungan keluarga Fir‘aun. Setelah dewasa, ia meninggalkan Mesir dan kemudian menerima wahyu di tempat yang diberkahi. Allah memerintahkannya mendatangi Fir‘aun bersama Harun. Musa menghadapi penolakan, memperlihatkan tanda-tanda kebesaran Allah, dan memimpin Bani Israil keluar dari Mesir. Perjalanan itu berlanjut dengan berbagai ujian yang menguji kesabaran dan ketaatan umatnya.',refs:"QS. Taha: 9–98; QS. Al-Qasas: 3–46; QS. Asy-Syu‘ara: 10–68"},
+      {name:"Nabi Harun AS",story:"Nabi Harun adalah saudara Nabi Musa yang diangkat Allah sebagai nabi dan pendamping dalam menyampaikan risalah kepada Fir‘aun. Ketika Musa pergi bermunajat, Harun diberi tugas membimbing Bani Israil.",detail:'Harun menerima tugas mendampingi Musa karena Musa memohon agar saudaranya membantu menyampaikan risalah. Harun dikenal memiliki kemampuan berbicara yang membantu dakwah mereka. Ketika Musa bermunajat, Harun berusaha menjaga Bani Israil agar tetap berada di jalan yang benar. Ia menghadapi keadaan sulit ketika sebagian kaumnya mengikuti ajakan penyembahan anak sapi. Kisahnya menunjukkan pentingnya kerja sama, kepemimpinan, dan kesabaran dalam membimbing masyarakat.',refs:"QS. Taha: 29–36; QS. Al-A‘raf: 142–150; QS. Al-Qasas: 34–35"},
+      {name:"Nabi Dzulkifli AS",story:"Al-Qur’an menyebut Nabi Dzulkifli sebagai orang yang sabar dan termasuk hamba pilihan Allah. Al-Qur’an tidak menguraikan kisah kehidupannya secara terperinci.",detail:'Al-Qur’an menyebut Dzulkifli bersama para nabi yang memiliki kesabaran. Tidak ada uraian panjang mengenai asal-usul, kaum yang dihadapi, atau rangkaian dakwahnya. Karena itu, kisah Dzulkifli sebaiknya tidak dipenuhi cerita yang tidak jelas sumbernya. Penekanan Al-Qur’an pada kesabaran dan kesalehan sudah cukup menjadi dasar untuk mengambil pelajaran tentang keteguhan menjalankan tanggung jawab.',refs:"QS. Al-Anbiya: 85–86; QS. Sad: 48"},
+      {name:"Nabi Dawud AS",story:"Nabi Dawud diberi kitab Zabur dan dianugerahi hikmah serta kemampuan memutuskan perkara dengan adil. Allah juga menundukkan gunung dan burung untuk bertasbih bersamanya serta memberinya kemampuan mengolah besi.",detail:'Dawud memperoleh pertolongan Allah dalam menghadapi Jalut, kemudian dianugerahi kerajaan dan hikmah. Ia menerima Zabur dan dikenal sebagai hamba yang banyak bertasbih. Allah menundukkan gunung dan burung untuk bertasbih bersamanya serta mengajarinya membuat baju perang dari besi. Al-Qur’an juga mengingatkan Dawud tentang keadilan ketika memutuskan perkara. Kisahnya mempertemukan kekuatan, ibadah, keterampilan, dan tanggung jawab seorang pemimpin.',refs:"QS. Al-Baqarah: 251; QS. Al-Anbiya: 78–80; QS. Saba: 10–11; QS. Sad: 17–26"},
+      {name:"Nabi Sulaiman AS",story:"Nabi Sulaiman mewarisi kenabian dan kerajaan Nabi Dawud. Allah memberinya kemampuan memahami bahasa burung serta menundukkan angin dan jin. Ia menggunakan kekuasaannya untuk menegakkan kebenaran dan mengakui bahwa semua nikmat berasal dari Allah.",detail:'Sulaiman menyadari bahwa kemampuan memahami bahasa burung dan mengatur berbagai makhluk merupakan karunia Allah. Dalam kisah semut, ia justru bersyukur dan berdoa agar mampu menggunakan nikmat dengan benar. Ketika menerima kabar tentang negeri Saba’, ia memeriksa informasi dan mengirim surat untuk mengajak pemimpinnya kepada Allah. Kisah Ratu Saba’ memperlihatkan kebijaksanaan dalam berdakwah, sedangkan kisah Sulaiman mengajarkan syukur dan tanggung jawab atas kekuasaan.',refs:"QS. An-Naml: 15–44; QS. Saba: 12–14; QS. Sad: 30–40"},
+      {name:"Nabi Ilyas AS",story:"Nabi Ilyas mengajak kaumnya meninggalkan penyembahan berhala Ba‘l dan kembali menyembah Allah. Al-Qur’an menyebutnya sebagai rasul yang diutus dan termasuk hamba-hamba Allah yang beriman.",detail:'Ilyas menentang penyembahan Ba‘l dan mengingatkan kaumnya agar kembali menyembah Allah, Tuhan mereka dan Tuhan nenek moyang mereka. Seruannya berhadapan dengan tradisi penyembahan berhala yang telah mengakar. Al-Qur’an menegaskan bahwa sebagian besar kaumnya mendustakan, sementara hamba Allah yang ikhlas memperoleh keselamatan. Kisah yang singkat ini menekankan keteguhan menjaga tauhid meskipun berhadapan dengan kebiasaan masyarakat.',refs:"QS. As-Saffat: 123–132"},
+      {name:"Nabi Ilyasa AS",story:"Nabi Ilyasa disebut Al-Qur’an sebagai salah seorang nabi dan termasuk orang-orang pilihan yang diberi keutamaan. Kisah kehidupannya tidak dijelaskan secara panjang dalam Al-Qur’an.",detail:'Nama Ilyasa disebut dalam daftar nabi yang diberi keutamaan oleh Allah. Al-Qur’an tidak menyajikan urutan peristiwa kehidupannya secara luas. Oleh sebab itu, uraian kisahnya perlu dibatasi pada kedudukan kenabiannya dan penyebutan sebagai orang pilihan. Keterbatasan informasi bukan alasan untuk mengisi kisah dengan dugaan. Pelajarannya adalah menghormati para nabi dan menerima keterangan wahyu dengan sikap ilmiah.',refs:"QS. Al-An‘am: 86; QS. Sad: 48"},
+      {name:"Nabi Yunus AS",story:"Nabi Yunus meninggalkan kaumnya sebelum mendapat izin Allah, lalu mengalami peristiwa ditelan ikan. Dalam keadaan tersebut ia berdoa dan mengakui kesalahannya. Allah menyelamatkannya, dan kaumnya kemudian beriman.",detail:'Yunus menghadapi penolakan kaumnya dan kemudian pergi dalam keadaan marah sebelum memperoleh izin Allah. Ia akhirnya berada dalam peristiwa yang membuatnya menyadari keterbatasan dirinya. Di tengah kesulitan, ia berdoa dengan mengakui keesaan dan kesucian Allah serta kesalahannya. Allah menyelamatkannya dan memberinya kesempatan kembali. Kaumnya kemudian beriman sehingga azab ditangguhkan. Kisah ini mengajarkan taubat, doa, dan keluasan rahmat Allah.',refs:"QS. Al-Anbiya: 87–88; QS. As-Saffat: 139–148; QS. Yunus: 98"},
+      {name:"Nabi Zakariya AS",story:"Nabi Zakariya berdoa kepada Allah agar dianugerahi keturunan yang saleh. Meskipun telah lanjut usia, Allah mengabulkan doanya dengan memberi kabar kelahiran Yahya.",detail:'Zakariya merawat Maryam dan menyaksikan karunia Allah yang datang kepadanya. Pengalaman itu menguatkan harapannya untuk memohon keturunan, meskipun ia dan istrinya telah lanjut usia. Ia berdoa dengan penuh kerendahan hati agar diberi penerus yang baik dalam menjalankan agama. Allah mengabulkan doanya dengan kelahiran Yahya. Kisah Zakariya memperlihatkan bahwa doa dapat disampaikan dengan jujur, lembut, dan penuh keyakinan.',refs:"QS. Ali ‘Imran: 37–41; QS. Maryam: 2–11; QS. Al-Anbiya: 89–90"},
+      {name:"Nabi Yahya AS",story:"Nabi Yahya dianugerahi hikmah sejak masih kecil. Allah menjadikannya pribadi yang penuh kasih sayang, suci, bertakwa, dan berbakti kepada kedua orang tuanya.",detail:'Yahya menerima hikmah sejak kecil dan diperintahkan memegang kitab dengan sungguh-sungguh. Al-Qur’an menggambarkannya sebagai sosok yang penuh kasih sayang, bersih, bertakwa, dan berbakti kepada orang tuanya. Ia tidak bersikap sombong atau durhaka. Gambaran ini menunjukkan bahwa kemuliaan tidak hanya berkaitan dengan ilmu, tetapi juga kelembutan hati dan akhlak. Kisahnya menjadi teladan bagi generasi muda dalam menjaga ketaatan.',refs:"QS. Ali ‘Imran: 39; QS. Maryam: 7–15; QS. Al-An‘am: 85"},
+      {name:"Nabi Isa AS",story:"Nabi Isa lahir dari Maryam tanpa ayah atas kehendak Allah. Ia diberi Injil dan berbagai mukjizat dengan izin Allah, serta mengajak Bani Israil menyembah Allah. Al-Qur’an menegaskan bahwa Isa adalah hamba dan utusan Allah.",detail:'Kelahiran Isa merupakan tanda kekuasaan Allah dan ujian bagi Maryam ketika masyarakat mempertanyakan keadaannya. Dengan izin Allah, Isa berbicara saat masih bayi untuk menjelaskan kedudukannya sebagai hamba Allah. Ia diberi Injil dan berbagai mukjizat, tetapi semuanya terjadi dengan izin Allah, bukan kekuatan mandiri. Isa mengajak Bani Israil menyembah Allah. Al-Qur’an menegaskan kemuliaannya sebagai rasul sekaligus menolak penyandaran sifat ketuhanan kepadanya.',refs:"QS. Ali ‘Imran: 45–55; QS. Maryam: 16–36; QS. Al-Ma’idah: 110–120"},
+      {name:"Nabi Muhammad SAW",story:"Nabi Muhammad adalah rasul terakhir yang diutus untuk seluruh manusia. Allah menurunkan Al-Qur’an kepadanya sebagai petunjuk. Beliau mengajarkan tauhid, akhlak mulia, keadilan, dan kasih sayang, serta menjadi teladan bagi umat manusia.",detail:'Muhammad menerima wahyu pertama di Gua Hira dan kemudian menjalankan dakwah secara bertahap. Pada masa Makkah, beliau menguatkan tauhid dan membina orang-orang beriman di tengah penolakan. Setelah hijrah ke Madinah, beliau membangun masyarakat, mempersaudarakan kaum Muslim, mengatur kehidupan bersama, dan menghadapi berbagai tantangan. Al-Qur’an menyebut beliau sebagai penutup para nabi dan rahmat bagi seluruh alam. Keteladanannya tampak dalam ibadah, akhlak, keadilan, dan kasih sayang.',refs:"QS. Al-Ahzab: 40; QS. Al-Anbiya: 107; QS. Al-‘Alaq: 1–5; QS. Al-Ahzab: 21; QS. Al-Fath: 29"}
+    ];
+
+    function openProphets(){
+      document.getElementById("home-view").style.display="none";
+      document.getElementById("verses-view").style.display="none";
+      document.getElementById("juz-view").style.display="none";
+      document.getElementById("verse-card-panel").style.display="none";
+      document.getElementById("prophets-view").style.display="block";
+      renderProphetList();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function renderProphetList(){
+      const grid=document.getElementById("prophets-grid");
+      grid.replaceChildren();
+      prophetStories.forEach((prophet,index)=>{
+        const button=document.createElement("button");button.type="button";button.className="prophet-item";
+        const name=document.createElement("strong");name.textContent=`${index+1}. ${prophet.name}`;
+        const hint=document.createElement("span");hint.textContent="Baca kisah lengkap →";
+        button.append(name,hint);button.onclick=()=>showProphetStory(index);grid.appendChild(button);
+      });
+    }
+    function showProphetStory(index){
+      const prophet=prophetStories[index],article=document.getElementById("prophet-story");
+      if(!prophet)return;
+      article.replaceChildren();article.style.display="block";
+      const back=document.createElement("button");back.type="button";back.className="prophet-back";back.textContent="← Kembali ke daftar nabi";back.onclick=()=>{article.style.display="none";document.getElementById("prophets-grid").scrollIntoView({behavior:"smooth",block:"start"})};
+      const title=document.createElement("h3");title.textContent=prophet.name;
+      const lead=document.createElement("p");lead.textContent=prophet.story;
+      const detailTitle=document.createElement("h4");detailTitle.textContent="Perjalanan Kisah";
+      const detail=document.createElement("p");detail.textContent=prophet.detail || "Al-Qur’an menyampaikan kisah nabi ini melalui ayat-ayat yang menjadi rujukan berikut. Uraian dibatasi pada keterangan yang dapat ditelusuri dari Al-Qur’an.";
+      const lessonTitle=document.createElement("h4");lessonTitle.textContent="Ibrah dan Hikmah";
+      const lesson=document.createElement("p");lesson.textContent="Kisah ini mengajak pembaca mengambil pelajaran tentang keimanan, ketaatan kepada Allah, kesabaran dalam menjalankan amanah, dan keteguhan menjaga akhlak. Pelajaran khususnya perlu dibaca dengan memperhatikan konteks ayat-ayat yang dirujuk.";
+      const refs=document.createElement("p");refs.className="story-ref";const strong=document.createElement("strong");strong.textContent="Rujukan Al-Qur’an: ";refs.append(strong,document.createTextNode(prophet.refs));
+      const note=document.createElement("p");note.className="story-note";note.textContent="Catatan: ringkasan ini disusun berdasarkan ayat-ayat yang dicantumkan. Tidak semua nabi memiliki kisah lengkap yang dijelaskan secara berurutan dalam Al-Qur’an.";
+      article.append(back,title,lead,detailTitle,detail,lessonTitle,lesson,refs,note);article.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+
+    function openTheme(themeKey) {
+      const theme = quranData[themeKey];
+      if (!theme) {
+        alert("Data tema ini belum tersedia.");
+        return;
+      }
+
+      document.getElementById("home-view").style.display = "none";
+      document.getElementById("prophets-view").style.display = "none";
+      document.getElementById("juz-view").style.display = "none";
+      document.getElementById("verse-card-panel").style.display = "none";
+      document.getElementById("verses-view").style.display = "block";
+      document.getElementById("selected-theme-title").textContent = theme.title;
+      document.getElementById("selected-theme-desc").textContent = theme.desc;
+
+      const list = document.getElementById("verse-list");
+      list.replaceChildren();
+
+      theme.verses.slice(0, 7).forEach((verse) => {
+        const card = document.createElement("article");
+        card.className = "verse-card";
+        const header = document.createElement("div");
+        header.className = "verse-header";
+        const badge = document.createElement("span");
+        badge.className = "verse-badge";
+        badge.textContent = verse.ref;
+        header.appendChild(badge);
+
+        const arabic = document.createElement("p");
+        arabic.className = "arabic-text";
+        arabic.lang = "ar";
+        arabic.textContent = verse.arab || "Memuat teks Arab...";
+
+        const translation = document.createElement("p");
+        translation.className = "translation-text";
+        translation.textContent = verse.arti || "Memuat terjemahan Indonesia...";
+
+        const english = document.createElement("p");
+        english.className = "english-text";
+        english.textContent = "Memuat terjemahan Inggris Sahih International...";
+        const source = document.createElement("p");
+        source.className = "source-note";
+        source.textContent = "Rujukan: " + verse.ref + " · Inggris: Sahih International · Indonesia: teks awal/Kemenag RI bila tersedia";
+        const audioButton = document.createElement("button");
+        audioButton.type = "button";
+        audioButton.textContent = "Putar Murottal";
+        audioButton.disabled = !parseAyahReference(verse.ref);
+        audioButton.style.cssText = "margin-top:.7rem;padding:.55rem .9rem;border:1px solid var(--coklat-aksen);border-radius:8px;background:var(--coklat-tua);color:white;cursor:pointer";
+        audioButton.onclick = () => playAyahAudio(verse.ref, audioButton);
+
+        card.append(header, arabic, translation, english, source, audioButton);
+        list.appendChild(card);
+        enrichVerse(verse, arabic, translation, english, audioButton);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showHome() {
+      document.getElementById("verses-view").style.display = "none";
+      document.getElementById("prophets-view").style.display = "none";
+      document.getElementById("juz-view").style.display = "none";
+      document.getElementById("verse-card-panel").style.display = "none";
+      document.getElementById("prophet-story").style.display = "none";
+      document.getElementById("home-view").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const SURAH_NUMBERS = {"Al-Fatihah": 1, "Al-Baqarah": 2, "Ali 'Imran": 3, "An-Nisa": 4, "Al-Ma'idah": 5, "Al-An'am": 6, "Al-A'raf": 7, "Al-Anfal": 8, "At-Taubah": 9, "Yunus": 10, "Hud": 11, "Yusuf": 12, "Ar-Ra'd": 13, "Ibrahim": 14, "Al-Hijr": 15, "An-Nahl": 16, "Al-Isra": 17, "Al-Kahf": 18, "Maryam": 19, "Taha": 20, "Al-Anbiya": 21, "Al-Hajj": 22, "Al-Mu'minun": 23, "An-Nur": 24, "Al-Furqan": 25, "Asy-Syu'ara": 26, "An-Naml": 27, "Al-Qasas": 28, "Al-Ankabut": 29, "Ar-Rum": 30, "Luqman": 31, "As-Sajdah": 32, "Al-Ahzab": 33, "Saba'": 34, "Fatir": 35, "Yasin": 36, "As-Saffat": 37, "Sad": 38, "Az-Zumar": 39, "Ghafir": 40, "Fussilat": 41, "Asy-Syura": 42, "Az-Zukhruf": 43, "Ad-Dukhan": 44, "Al-Jasiyah": 45, "Al-Ahqaf": 46, "Muhammad": 47, "Al-Fath": 48, "Al-Hujurat": 49, "Qaf": 50, "Az-Zariyat": 51, "At-Tur": 52, "An-Najm": 53, "Al-Qamar": 54, "Ar-Rahman": 55, "Al-Waqi'ah": 56, "Al-Hadid": 57, "Al-Mujadilah": 58, "Al-Hasyr": 59, "Al-Mumtahanah": 60, "As-Saff": 61, "Al-Jumu'ah": 62, "Al-Munafiqun": 63, "At-Tagabun": 64, "At-Talaq": 65, "At-Tahrim": 66, "Al-Mulk": 67, "Al-Qalam": 68, "Al-Haqqah": 69, "Al-Ma'arij": 70, "Nuh": 71, "Al-Jinn": 72, "Al-Muzzammil": 73, "Al-Muddassir": 74, "Al-Qiyamah": 75, "Al-Insan": 76, "Al-Mursalat": 77, "An-Naba": 78, "An-Nazi'at": 79, "'Abasa": 80, "At-Takwir": 81, "Al-Infitar": 82, "Al-Mutaffifin": 83, "Al-Insyiqaq": 84, "Al-Buruj": 85, "At-Tariq": 86, "Al-A'la": 87, "Al-Ghasyiyah": 88, "Al-Fajr": 89, "Al-Balad": 90, "Asy-Syams": 91, "Al-Lail": 92, "Ad-Duha": 93, "Al-Insyirah": 94, "At-Tin": 95, "Al-'Alaq": 96, "Al-Qadr": 97, "Al-Bayyinah": 98, "Az-Zalzalah": 99, "Al-'Adiyat": 100, "Al-Qari'ah": 101, "At-Takasur": 102, "Al-'Asr": 103, "Al-Humazah": 104, "Al-Fil": 105, "Quraisy": 106, "Al-Ma'un": 107, "Al-Kausar": 108, "Al-Kafirun": 109, "An-Nasr": 110, "Al-Lahab": 111, "Al-Ikhlas": 112, "Al-Falaq": 113, "An-Nas": 114, "Adz-Dzariyat": 51, "Al-Zalzalah": 99, "Al-Asr": 103};
+
+    function parseAyahReference(reference) {
+      const clean = reference.replace(/^QS\.\s*/i, "").trim();
+      const match = clean.match(/^(.*?):\s*(\d+)(?:\s*[-–]\s*(\d+))?$/);
+      if (!match) return null;
+      const surahName = match[1].trim();
+      const surahNumber = SURAH_NUMBERS[surahName];
+      if (!surahNumber) return null;
+      return { surah: surahNumber, start: Number(match[2]), end: Number(match[3] || match[2]) };
+    }
+
+    async function fetchEditionAyahs(parsed, edition) {
+      const calls = [];
+      for (let n = parsed.start; n <= parsed.end; n++) {
+        calls.push(fetch(`https://api.alquran.cloud/v1/ayah/${parsed.surah}:${n}/${edition}`)
+          .then(r => { if (!r.ok) throw new Error("Gagal mengambil ayat"); return r.json(); }));
+      }
+      const results = await Promise.all(calls);
+      return results.map(x => x.data).filter(Boolean);
+    }
+
+    async function enrichVerse(verse, arabicEl, indoEl, englishEl, audioButton) {
+      const parsed = parseAyahReference(verse.ref);
+      if (!parsed) {
+        englishEl.textContent = "Terjemahan Inggris belum tersedia untuk rujukan ini.";
+        return;
+      }
+      try {
+        const [arabic, indo, english] = await Promise.all([
+          fetchEditionAyahs(parsed, "quran-uthmani"),
+          fetchEditionAyahs(parsed, "id.indonesian"),
+          fetchEditionAyahs(parsed, "en.sahih")
+        ]);
+        if (arabic.length) arabicEl.textContent = arabic.map(x => x.text).join(" ");
+        if (indo.length) indoEl.textContent = indo.map(x => x.text).join(" ");
+        if (english.length) englishEl.textContent = english.map(x => x.text).join(" ");
+        if (audioButton) {
+          audioButton.disabled = false;
+          audioButton.dataset.audioAyah = `${parsed.surah}:${parsed.start}`;
+        }
+      } catch (error) {
+        englishEl.textContent = "Terjemahan daring gagal dimuat. Periksa koneksi internet; teks awal tetap ditampilkan bila tersedia.";
+      }
+    }
+
+    async function playAyahAudio(reference, button) {
+      const parsed = parseAyahReference(reference);
+      if (!parsed) return;
+      button.disabled = true;
+      button.textContent = "Memuat audio...";
+      try {
+        const response = await fetch(`https://api.alquran.cloud/v1/ayah/${parsed.surah}:${parsed.start}/ar.alafasy`);
+        const result = await response.json();
+        if (!result.data || !result.data.audio) throw new Error("Audio tidak tersedia");
+        const player = document.getElementById("ayah-audio-player");
+        player.src = result.data.audio;
+        await player.play();
+        button.textContent = "Putar ulang";
+      } catch (e) {
+        button.textContent = "Audio gagal dimuat";
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function openVerseCardView(){
+      document.getElementById("home-view").style.display="none";
+      document.getElementById("verses-view").style.display="none";
+      document.getElementById("prophets-view").style.display="none";
+      document.getElementById("juz-view").style.display="none";
+      document.getElementById("verse-card-panel").style.display="block";
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    function openJuzView(){
+      document.getElementById("home-view").style.display="none";
+      document.getElementById("verses-view").style.display="none";
+      document.getElementById("prophets-view").style.display="none";
+      document.getElementById("verse-card-panel").style.display="none";
+      document.getElementById("juz-view").style.display="block";
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    function initJuzButtons() {
+      const box = document.getElementById("juz-list");
+      for (let n = 1; n <= 30; n++) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "Juz " + n;
+        button.onclick = () => loadJuz(n);
+        box.appendChild(button);
+      }
+    }
+
+    async function loadJuz(number) {
+      const output = document.getElementById("juz-content");
+      output.textContent = "Memuat Juz " + number + "...";
+      try {
+        const url = `https://api.alquran.cloud/v1/juz/${number}/quran-uthmani`;
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Gagal mengambil data juz");
+        const result = await response.json();
+        const juzData = result.data;
+        if (!juzData || !Array.isArray(juzData.ayahs)) throw new Error("Data juz tidak lengkap");
+        output.replaceChildren();
+        const heading = document.createElement("h4");
+        heading.textContent = `Juz ${number} · ${juzData.ayahs.length} ayat`;
+        output.appendChild(heading);
+        juzData.ayahs.forEach(ayah => {
+          const article = document.createElement("article");
+          article.className = "quran-line";
+          const ref = document.createElement("p");
+          ref.className = "source-note";
+          ref.textContent = `${ayah.surah.name} · Ayat ${ayah.numberInSurah}`;
+          const ar = document.createElement("p");
+          ar.className = "arabic-text";
+          ar.lang = "ar";
+          ar.dir = "rtl";
+          ar.textContent = ayah.text;
+          article.append(ref, ar);
+          output.appendChild(article);
+        });
+        output.scrollIntoView({behavior:"smooth", block:"start"});
+      } catch (error) {
+        output.textContent = "Juz belum dapat dimuat. Pastikan internet aktif lalu coba lagi.";
+      }
+    }
+
+    function displayPrayerTimings(timings, sourceLabel) {
+      const status = document.getElementById("prayer-status");
+      const output = document.getElementById("prayer-times");
+      output.replaceChildren();
+      [["Fajr","Subuh"],["Dhuhr","Zuhur"],["Asr","Asar"],["Maghrib","Magrib"],["Isha","Isya"]].forEach(([key,label]) => {
+        const p = document.createElement("p");
+        p.textContent = `${label}: ${timings[key]}`;
+        output.appendChild(p);
+      });
+      status.textContent = `Jadwal berhasil dimuat ${sourceLabel}.`;
+      schedulePrayerNotifications(timings);
+      if ("Notification" in window && Notification.permission !== "granted") {
+        const permissionButton = document.createElement("button");
+        permissionButton.type = "button";
+        permissionButton.textContent = "Aktifkan Notifikasi Pengingat";
+        permissionButton.onclick = async () => {
+          const permission = await Notification.requestPermission();
+          if (permission === "granted") {
+            status.textContent = "Notifikasi aktif. Biarkan halaman tetap terbuka agar pengingat berjalan.";
+            schedulePrayerNotifications(timings);
+          } else {
+            status.textContent = "Izin notifikasi belum diberikan.";
+          }
+        };
+        output.appendChild(permissionButton);
+      }
+    }
+
+    async function loadPrayerTimesManual() {
+      const status = document.getElementById("prayer-status");
+      const cityInput = document.getElementById("manual-prayer-city");
+      const city = cityInput.value.trim();
+      const output = document.getElementById("prayer-times");
+      output.replaceChildren();
+      if (!city) {
+        status.textContent = "Masukkan nama kota terlebih dahulu, misalnya Surabaya.";
+        cityInput.focus();
+        return;
+      }
+      status.textContent = `Sedang mengambil jadwal salat untuk ${city}...`;
+      try {
+        const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Indonesia&method=20`;
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 20000);
+        let response;
+        try {
+          response = await fetch(url, {signal:controller.signal, cache:"no-store"});
+        } finally {
+          clearTimeout(timeoutId);
+        }
+        if (!response.ok) throw new Error(`Server jadwal memberi respons ${response.status}.`);
+        const result = await response.json();
+        const timings = result && result.data && result.data.timings;
+        if (result.code !== 200 || !timings || !timings.Fajr || !timings.Dhuhr || !timings.Asr || !timings.Maghrib || !timings.Isha) {
+          throw new Error("Kota tidak ditemukan atau data jadwal tidak lengkap. Periksa ejaan nama kota.");
+        }
+        displayPrayerTimings(timings, `untuk ${city}, Indonesia`);
+      } catch (error) {
+        console.error("Gagal memuat jadwal salat manual:", error);
+        status.textContent = error.name === "AbortError"
+          ? "Permintaan terlalu lama. Periksa koneksi internet lalu coba lagi."
+          : `Jadwal untuk ${city} gagal dimuat. ${error.message || "Periksa koneksi internet dan nama kota."}`;
+      }
+    }
+
+    async function loadPrayerTimes() {
+      const status = document.getElementById("prayer-status");
+      const output = document.getElementById("prayer-times");
+      output.replaceChildren();
+
+      if (!navigator.geolocation) {
+        status.textContent = "Browser tidak menyediakan akses lokasi. Buka web melalui Chrome dan aktifkan layanan lokasi perangkat.";
+        return;
+      }
+
+      status.textContent = "Meminta izin lokasi perangkat...";
+      navigator.geolocation.getCurrentPosition(async position => {
+        status.textContent = "Lokasi ditemukan. Sedang mengambil jadwal salat...";
+        try {
+          const { latitude, longitude } = position.coords;
+          const url = `https://api.aladhan.com/v1/timings?latitude=${latitude}&longitude=${longitude}&method=20`;
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 20000);
+          let response;
+          try {
+            response = await fetch(url, { signal: controller.signal, cache: "no-store" });
+          } finally {
+            clearTimeout(timeoutId);
+          }
+
+          if (!response.ok) {
+            throw new Error(`Server jadwal memberi respons ${response.status}.`);
+          }
+
+          const result = await response.json();
+          const timings = result && result.data && result.data.timings;
+          if (result.code !== 200 || !timings || !timings.Fajr || !timings.Dhuhr || !timings.Asr || !timings.Maghrib || !timings.Isha) {
+            throw new Error("Data waktu salat dari layanan tidak lengkap.");
+          }
+
+          displayPrayerTimings(timings, "berdasarkan lokasi perangkat");
+        } catch (error) {
+          console.error("Gagal memuat jadwal salat:", error);
+          if (error.name === "AbortError") {
+            status.textContent = "Permintaan jadwal terlalu lama. Periksa koneksi internet, lalu tekan tombol lagi.";
+          } else {
+            status.textContent = `Lokasi berhasil ditemukan, tetapi jadwal gagal dimuat. ${error.message || "Periksa koneksi internet lalu coba lagi."}`;
+          }
+        }
+      }, error => {
+        const messages = {
+          1: "Izin lokasi ditolak. Aktifkan izin lokasi untuk situs ini melalui pengaturan browser.",
+          2: "Lokasi perangkat tidak dapat ditemukan. Aktifkan GPS/lokasi, lalu coba lagi.",
+          3: "Pencarian lokasi terlalu lama. Coba lagi di tempat dengan sinyal GPS lebih baik."
+        };
+        status.textContent = messages[error.code] || "Lokasi tidak tersedia. Periksa pengaturan lokasi perangkat dan browser.";
+      }, { enableHighAccuracy: false, timeout: 20000, maximumAge: 600000 });
+    }
+
+    let prayerTimer = null;
+    function schedulePrayerNotifications(timings) {
+      if (prayerTimer) clearTimeout(prayerTimer);
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      const names = [["Fajr","Subuh"],["Dhuhr","Zuhur"],["Asr","Asar"],["Maghrib","Magrib"],["Isha","Isya"]];
+      const now = new Date();
+      let next = null;
+      names.forEach(([key,label]) => {
+        const parts = timings[key].split(":").map(Number);
+        const time = new Date();
+        time.setHours(parts[0], parts[1], 0, 0);
+        if (time <= now) time.setDate(time.getDate()+1);
+        if (!next || time < next.time) next = {time, label};
+      });
+      if (!next) return;
+      prayerTimer = setTimeout(() => {
+        new Notification("Pengingat Waktu Salat", {body:`Telah masuk waktu salat ${next.label}.`});
+        schedulePrayerNotifications(timings);
+      }, Math.max(1000, next.time-now));
+    }
+
+
+    // Kalender dinamis: bulan dan tahun mengikuti tanggal perangkat.
+    const calendarMonthNames = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+    let calendarView = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    function renderCalendar(){
+      const year=calendarView.getFullYear(), month=calendarView.getMonth();
+      document.getElementById("calendar-title").textContent=`${calendarMonthNames[month]} ${year}`;
+      const monthSelect=document.getElementById("calendar-month"), yearSelect=document.getElementById("calendar-year");
+      if(!monthSelect.options.length) calendarMonthNames.forEach((name,i)=>{const o=document.createElement("option");o.value=i;o.textContent=name;monthSelect.appendChild(o)});
+      if(!yearSelect.options.length){for(let y=year-20;y<=year+20;y++){const o=document.createElement("option");o.value=y;o.textContent=y;yearSelect.appendChild(o)}}
+      if(year<Number(yearSelect.options[0].value)||year>Number(yearSelect.options[yearSelect.options.length-1].value)){
+        yearSelect.replaceChildren();for(let y=year-20;y<=year+20;y++){const o=document.createElement("option");o.value=y;o.textContent=y;yearSelect.appendChild(o)}
+      }
+      monthSelect.value=month;yearSelect.value=year;
+      const grid=document.getElementById("calendar-grid");grid.replaceChildren();
+      ["Min","Sen","Sel","Rab","Kam","Jum","Sab"].forEach(day=>{const el=document.createElement("div");el.className="calendar-day-name";el.textContent=day;grid.appendChild(el)});
+      const firstDay=new Date(year,month,1).getDay(), days=new Date(year,month+1,0).getDate();
+      for(let i=0;i<firstDay;i++){const blank=document.createElement("div");blank.className="calendar-day empty";grid.appendChild(blank)}
+      const now=new Date();
+      for(let day=1;day<=days;day++){const el=document.createElement("div");el.className="calendar-day";el.textContent=day;if(day===now.getDate()&&month===now.getMonth()&&year===now.getFullYear())el.classList.add("today");grid.appendChild(el)}
+    }
+    function shiftCalendar(delta){calendarView.setMonth(calendarView.getMonth()+delta);renderCalendar()}
+    function setCalendarFromControls(){calendarView=new Date(Number(document.getElementById("calendar-year").value),Number(document.getElementById("calendar-month").value),1);renderCalendar()}
+    function goToToday(){const now=new Date();calendarView=new Date(now.getFullYear(),now.getMonth(),1);renderCalendar()}
+
+    // Pemilihan ayat manual berdasarkan nomor surah dan ayat.
+    const surahOptions = [
+      [1,"Al-Fatihah","الفاتحة",7],[2,"Al-Baqarah","البقرة",286],[3,"Ali 'Imran","آل عمران",200],[4,"An-Nisa'","النساء",176],[5,"Al-Ma'idah","المائدة",120],[6,"Al-An'am","الأنعام",165],[7,"Al-A'raf","الأعراف",206],[8,"Al-Anfal","الأنفال",75],[9,"At-Taubah","التوبة",129],[10,"Yunus","يونس",109],[11,"Hud","هود",123],[12,"Yusuf","يوسف",111],[13,"Ar-Ra'd","الرعد",43],[14,"Ibrahim","إبراهيم",52],[15,"Al-Hijr","الحجر",99],[16,"An-Nahl","النحل",128],[17,"Al-Isra'","الإسراء",111],[18,"Al-Kahf","الكهف",110],[19,"Maryam","مريم",98],[20,"Taha","طه",135],[21,"Al-Anbiya'","الأنبياء",112],[22,"Al-Hajj","الحج",78],[23,"Al-Mu'minun","المؤمنون",118],[24,"An-Nur","النور",64],[25,"Al-Furqan","الفرقان",77],[26,"Asy-Syu'ara'","الشعراء",227],[27,"An-Naml","النمل",93],[28,"Al-Qasas","القصص",88],[29,"Al-'Ankabut","العنكبوت",69],[30,"Ar-Rum","الروم",60],[31,"Luqman","لقمان",34],[32,"As-Sajdah","السجدة",30],[33,"Al-Ahzab","الأحزاب",73],[34,"Saba'","سبأ",54],[35,"Fatir","فاطر",45],[36,"Yasin","يس",83],[37,"As-Saffat","الصافات",182],[38,"Sad","ص",88],[39,"Az-Zumar","الزمر",75],[40,"Ghafir","غافر",85],[41,"Fussilat","فصلت",54],[42,"Asy-Syura","الشورى",53],[43,"Az-Zukhruf","الزخرف",89],[44,"Ad-Dukhan","الدخان",59],[45,"Al-Jasiyah","الجاثية",37],[46,"Al-Ahqaf","الأحقاف",35],[47,"Muhammad","محمد",38],[48,"Al-Fath","الفتح",29],[49,"Al-Hujurat","الحجرات",18],[50,"Qaf","ق",45],[51,"Az-Zariyat","الذاريات",60],[52,"At-Tur","الطور",49],[53,"An-Najm","النجم",62],[54,"Al-Qamar","القمر",55],[55,"Ar-Rahman","الرحمن",78],[56,"Al-Waqi'ah","الواقعة",96],[57,"Al-Hadid","الحديد",29],[58,"Al-Mujadilah","المجادلة",22],[59,"Al-Hasyr","الحشر",24],[60,"Al-Mumtahanah","الممتحنة",13],[61,"As-Saff","الصف",14],[62,"Al-Jumu'ah","الجمعة",11],[63,"Al-Munafiqun","المنافقون",11],[64,"At-Tagabun","التغابن",18],[65,"At-Talaq","الطلاق",12],[66,"At-Tahrim","التحريم",12],[67,"Al-Mulk","الملك",30],[68,"Al-Qalam","القلم",52],[69,"Al-Haqqah","الحاقة",52],[70,"Al-Ma'arij","المعارج",44],[71,"Nuh","نوح",28],[72,"Al-Jinn","الجن",28],[73,"Al-Muzzammil","المزمل",20],[74,"Al-Muddassir","المدثر",56],[75,"Al-Qiyamah","القيامة",40],[76,"Al-Insan","الإنسان",31],[77,"Al-Mursalat","المرسلات",50],[78,"An-Naba'","النبأ",40],[79,"An-Nazi'at","النازعات",46],[80,"'Abasa","عبس",42],[81,"At-Takwir","التكوير",29],[82,"Al-Infitar","الانفطار",19],[83,"Al-Mutaffifin","المطففين",36],[84,"Al-Insyiqaq","الانشقاق",25],[85,"Al-Buruj","البروج",22],[86,"At-Tariq","الطارق",17],[87,"Al-A'la","الأعلى",19],[88,"Al-Gasyiyah","الغاشية",26],[89,"Al-Fajr","الفجر",30],[90,"Al-Balad","البلد",20],[91,"Asy-Syams","الشمس",15],[92,"Al-Lail","الليل",21],[93,"Ad-Duha","الضحى",11],[94,"Asy-Syarh","الشرح",8],[95,"At-Tin","التين",8],[96,"Al-'Alaq","العلق",19],[97,"Al-Qadr","القدر",5],[98,"Al-Bayyinah","البينة",8],[99,"Az-Zalzalah","الزلزلة",8],[100,"Al-'Adiyat","العاديات",11],[101,"Al-Qari'ah","القارعة",11],[102,"At-Takasur","التكاثر",8],[103,"Al-'Asr","العصر",3],[104,"Al-Humazah","الهمزة",9],[105,"Al-Fil","الفيل",5],[106,"Quraisy","قريش",4],[107,"Al-Ma'un","الماعون",7],[108,"Al-Kausar","الكوثر",3],[109,"Al-Kafirun","الكافرون",6],[110,"An-Nasr","النصر",3],[111,"Al-Lahab","المسد",5],[112,"Al-Ikhlas","الإخلاص",4],[113,"Al-Falaq","الفلق",5],[114,"An-Nas","الناس",6]
+    ];
+    const cardStyleNames=["Mihrab","Geometri","Botani","Manuskrip","Medalion","Terracotta","Malam","Zaitun","Arsip","Mutiara"];
+    let selectedCardStyle=1;
+    let currentVerseLoaded=false;
+    function initSurahSelector(){
+      const select=document.getElementById("verse-surah-select");
+      select.replaceChildren();
+      surahOptions.forEach(([number,latin,arabic,count])=>{const option=document.createElement("option");option.value=number;option.textContent=`${number}. ${latin} — ${arabic}`;option.dataset.count=count;select.appendChild(option)});
+      select.value="1";
+      updateAyahLimit();
+      select.addEventListener("change",updateAyahLimit);
+    }
+    function updateAyahLimit(){
+      const surah=document.getElementById("verse-surah-select");
+      const input=document.getElementById("verse-number-input");
+      const option=surah.options[surah.selectedIndex];
+      const max=Number(option?.dataset.count||1);
+      input.max=max;input.value="1";input.placeholder=`1 sampai ${max}`;
+    }
+    function initCardStyles(){
+      const picker=document.getElementById("card-style-picker");
+      cardStyleNames.forEach((name,index)=>{
+        const b=document.createElement("button");b.type="button";b.textContent=`${index+1}. ${name}`;b.className=index===0?"active":"";b.setAttribute("aria-pressed",index===0?"true":"false");
+        b.onclick=()=>{selectedCardStyle=index+1;document.querySelectorAll("#card-style-picker button").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-pressed","false")});b.classList.add("active");b.setAttribute("aria-pressed","true");document.getElementById("daily-verse-card").className=`daily-verse-card style-${selectedCardStyle}`};
+        picker.appendChild(b);
+      });
+    }
+    async function loadSelectedVerse(){
+      const button=document.getElementById("load-selected-verse"),card=document.getElementById("daily-verse-card");
+      const surahNumber=Number(document.getElementById("verse-surah-select").value);
+      const ayahNumber=Number(document.getElementById("verse-number-input").value);
+      const surah=surahOptions.find(item=>item[0]===surahNumber);
+      if(!surah||!Number.isInteger(ayahNumber)||ayahNumber<1||ayahNumber>surah[3]){alert(`Nomor ayat harus antara 1 sampai ${surah?.[3]||1}.`);return}
+      button.disabled=true;button.textContent="Memuat ayat...";card.className=`daily-verse-card style-${selectedCardStyle}`;
+      card.innerHTML="<div class='card-kicker'>KARTU AYAT AL-QUR’AN</div><p class='muted' style='text-align:center'>Sedang memuat ayat pilihanmu...</p>";
+      try{
+        const response=await fetch(`https://api.alquran.cloud/v1/ayah/${surahNumber}:${ayahNumber}/editions/quran-uthmani,id.indonesian,en.sahih`);
+        if(!response.ok)throw new Error("Layanan ayat tidak dapat dihubungi");
+        const result=await response.json();const data=result.data;
+        if(!Array.isArray(data)||data.length<3)throw new Error("Data ayat tidak lengkap");
+        const arab=data.find(x=>x.edition.identifier==="quran-uthmani");
+        const indo=data.find(x=>x.edition.identifier==="id.indonesian");
+        const english=data.find(x=>x.edition.identifier==="en.sahih");
+        if(!arab||!indo||!english)throw new Error("Terjemahan ayat belum tersedia");
+        const reference=`QS. ${surah[1]} (${surah[2]}): ${ayahNumber}`;
+        card.replaceChildren();
+        const kicker=document.createElement("div");kicker.className="card-kicker";kicker.textContent="KARTU AYAT AL-QUR’AN";
+        const ref=document.createElement("div");ref.className="verse-badge";ref.textContent=reference;
+        const ar=document.createElement("p");ar.className="arabic-text";ar.lang="ar";ar.dir="rtl";ar.textContent=arab.text;
+        const id=document.createElement("p");id.className="translation-text";id.textContent=indo.text;
+        const en=document.createElement("p");en.className="english-text";en.textContent=english.text;
+        const source=document.createElement("p");source.className="source-note";source.textContent="Rujukan: Al-Qur'an, "+reference+" · Terjemahan Indonesia: Indonesian · English: Sahih International";
+        card.append(kicker,ref,ar,id,en,source);currentVerseLoaded=true;
+      }catch(error){card.textContent="Ayat belum dapat dimuat. Periksa koneksi internet, lalu coba kembali.";currentVerseLoaded=false}
+      finally{button.disabled=false;button.textContent="Tampilkan Ayat"}
+    }
+    function printVerseCard(){
+      const card=document.getElementById("daily-verse-card");
+      if(!currentVerseLoaded || !card || !card.textContent.trim()){
+        alert("Pilih surah dan nomor ayat, lalu tekan Tampilkan Ayat sebelum menyimpan PDF.");
+        return;
+      }
+      if(typeof window.print !== "function"){
+        alert("Fitur cetak tidak didukung di aplikasi pembuka file ini. Buka file TeAlQu menggunakan Google Chrome, lalu tekan Cetak / Simpan PDF.");
+        return;
+      }
+      // Cetak langsung dari halaman yang sama; tidak memakai pop-up/tab baru.
+      document.body.classList.add("printing-verse-card");
+      const cleanup=()=>document.body.classList.remove("printing-verse-card");
+      window.addEventListener("afterprint",cleanup,{once:true});
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        try { window.print(); }
+        catch(error) { cleanup(); alert("Tidak dapat membuka menu cetak. Coba buka website melalui Google Chrome."); }
+      }));
+    }
+
+    renderCalendar();
+    initCardStyles();
+    initSurahSelector();
+    initJuzButtons();
+
+  </script>
+  <footer>
+    <p>TeAlQu Web — Ensiklopedia Tematik Ayat-Ayat Al-Qur'an</p>
+  </footer>
+  <div class="ornament-border"></div>
+</body>
+</html>
